@@ -1,3 +1,4 @@
+tool/venv/
 __pycache__/
 *.pyc
 *.pyo

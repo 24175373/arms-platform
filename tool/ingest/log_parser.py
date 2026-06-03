@@ -1,20 +1,21 @@
 """
 ARMS - Phase 4: Log Ingestion and Normalisation
-Parses nginx access logs and Flask app logs into normalised JSON events.
+Parses nginx, Flask, and Windows endpoint logs (EVTX).
 """
-
 import re
 import json
 import os
 import datetime
 import hashlib
+from Evtx.Evtx import Evtx
+import xml.etree.ElementTree as ET
 
 NGINX_LOG = "logs\\web\\access.log"
 APP_LOG = "logs\\web\\app.log"
+SYSMON_EVTX = "logs\\endpoint\\sysmon_events.evtx"
+SECURITY_EVTX = "logs\\endpoint\\security_events.evtx"
 OUTPUT_FILE = "outputs\\normalised_events.json"
-
 EVENTS = []
-
 
 def sha256_file(filepath):
     h = hashlib.sha256()
@@ -24,7 +25,6 @@ def sha256_file(filepath):
         return h.hexdigest()
     except Exception:
         return "unavailable"
-
 
 def parse_nginx_access_log():
     print("\n[1] Parsing nginx access log...")
@@ -57,12 +57,9 @@ def parse_nginx_access_log():
                     }
                     EVENTS.append(event)
                     count += 1
-                else:
-                    print(f"  [!] Unmatched line: {line[:80]}")
-        print(f"  Parsed {count} nginx access events")
+        print(f"   Parsed {count} nginx access events")
     except FileNotFoundError:
-        print(f"  [!] Log file not found: {NGINX_LOG}")
-
+        print(f"   [!] Log file not found: {NGINX_LOG}")
 
 def normalise_nginx_time(raw):
     try:
@@ -70,7 +67,6 @@ def normalise_nginx_time(raw):
         return dt.astimezone(datetime.timezone.utc).isoformat()
     except Exception:
         return raw
-
 
 def parse_app_log():
     print("\n[2] Parsing Flask app log...")
@@ -94,10 +90,9 @@ def parse_app_log():
                     }
                     EVENTS.append(event)
                     count += 1
-        print(f"  Parsed {count} Flask app events")
+        print(f"   Parsed {count} Flask app events")
     except FileNotFoundError:
-        print(f"  [!] Log file not found: {APP_LOG}")
-
+        print(f"   [!] Log file not found: {APP_LOG}")
 
 def normalise_app_time(raw):
     try:
@@ -106,29 +101,71 @@ def normalise_app_time(raw):
     except Exception:
         return raw
 
+def parse_evtx(filepath, source_label):
+    print(f"\n[*] Parsing {source_label} ({filepath})...")
+    count = 0
+    try:
+        with Evtx(filepath) as log:
+            for record in log.records():
+                try:
+                    xml_str = record.xml()
+                    root = ET.fromstring(xml_str)
+                    ns = {"e": "http://schemas.microsoft.com/win/2004/08/events/event"}
+                    sys_el = root.find("e:System", ns)
+                    time_created = sys_el.find("e:TimeCreated", ns)
+                    ts = time_created.attrib.get("SystemTime", "") if time_created is not None else ""
+                    event_id_el = sys_el.find("e:EventID", ns)
+                    event_id = event_id_el.text if event_id_el is not None else ""
+                    computer_el = sys_el.find("e:Computer", ns)
+                    computer = computer_el.text if computer_el is not None else ""
+                    data_el = root.find("e:EventData", ns)
+                    event_data = {}
+                    if data_el is not None:
+                        for d in data_el.findall("e:Data", ns):
+                            name = d.attrib.get("Name", "")
+                            value = d.text or ""
+                            if name:
+                                event_data[name] = value
+                    event = {
+                        "source": source_label,
+                        "timestamp_utc": ts,
+                        "event_id": event_id,
+                        "computer": computer,
+                        "event_data": event_data,
+                        "raw": xml_str[:300]
+                    }
+                    EVENTS.append(event)
+                    count += 1
+                except Exception:
+                    continue
+        print(f"   Parsed {count} {source_label} events")
+    except FileNotFoundError:
+        print(f"   [!] File not found: {filepath}")
 
 def save_events():
     os.makedirs("outputs", exist_ok=True)
     output = {
         "tool": "ARMS Ingest Module",
-        "run_timestamp": datetime.datetime.now(
-            datetime.timezone.utc).isoformat(),
+        "run_timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "total_events": len(EVENTS),
         "sources": {
             "nginx_access": sum(1 for e in EVENTS if e["source"] == "nginx_access"),
-            "flask_app": sum(1 for e in EVENTS if e["source"] == "flask_app")
+            "flask_app": sum(1 for e in EVENTS if e["source"] == "flask_app"),
+            "sysmon": sum(1 for e in EVENTS if e["source"] == "sysmon"),
+            "security_log": sum(1 for e in EVENTS if e["source"] == "security_log")
         },
         "log_hashes": {
             "nginx_access_log": sha256_file(NGINX_LOG),
-            "app_log": sha256_file(APP_LOG)
+            "app_log": sha256_file(APP_LOG),
+            "sysmon_evtx": sha256_file(SYSMON_EVTX),
+            "security_evtx": sha256_file(SECURITY_EVTX)
         },
         "events": EVENTS
     }
     with open(OUTPUT_FILE, "w") as f:
         json.dump(output, f, indent=2)
-    print(f"\n  Events saved to {OUTPUT_FILE}")
+    print(f"\n   Events saved to {OUTPUT_FILE}")
     return output
-
 
 def run():
     print("=" * 60)
@@ -137,14 +174,14 @@ def run():
     print("=" * 60)
     parse_nginx_access_log()
     parse_app_log()
+    parse_evtx(SYSMON_EVTX, "sysmon")
+    parse_evtx(SECURITY_EVTX, "security_log")
     output = save_events()
     print("\n" + "=" * 60)
     print(f"  SUMMARY: {output['total_events']} total events ingested")
-    print(f"  nginx: {output['sources']['nginx_access']} | flask: {output['sources']['flask_app']}")
-    print(f"  nginx log SHA-256: {output['log_hashes']['nginx_access_log'][:32]}...")
-    print(f"  app log SHA-256:   {output['log_hashes']['app_log'][:32]}...")
+    for k, v in output['sources'].items():
+        print(f"    {k}: {v}")
     print("=" * 60 + "\n")
-
 
 if __name__ == "__main__":
     run()
