@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+logs/web/*.log
+logs/endpoint/*.json
+logs/network/*
+outputs/*
+db_data/
+.DS_Store
+Thumbs.db
+*.swp

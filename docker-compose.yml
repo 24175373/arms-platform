@@ -1,0 +1,65 @@
+services:
+  # === DATABASE ===
+  db:
+    image: mysql:8.0
+    container_name: arms-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: armsdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass123
+    volumes:
+      - ./docker/webapp/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # === WEB APPLICATION ===
+  webapp:
+    build: ./docker/webapp
+    container_name: arms-webapp
+    environment:
+      DB_HOST: db
+      DB_USER: appuser
+      DB_PASS: apppass123
+      DB_NAME: armsdb
+      SECRET_KEY: change-this-in-production
+    volumes:
+      - ./logs/web:/var/log/webapp
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+      - dmz
+
+  # === REVERSE PROXY (entry point) ===
+  proxy:
+    image: nginx:alpine
+    container_name: arms-proxy
+    ports:
+      - "9090:80"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./logs/web:/var/log/nginx
+    depends_on:
+      - webapp
+    networks:
+      - dmz
+
+networks:
+  dmz:
+    driver: bridge
+    name: arms-dmz
+  backend:
+    driver: bridge
+    name: arms-backend
+    internal: true
+
+volumes:
+  db_data:
