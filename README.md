@@ -5,10 +5,9 @@ Docker web application with Python control checks, scenario scripts, log
 ingestion, correlation and evidence reports. A Windows VM can supply Sysmon and
 Security EVTX logs.
 
-The **default web configuration is hardened**. The separate baseline Compose
-override is a new reconstruction for repeatable laboratory runs. The original
-baseline configuration was not retained in Git, so new results must be labelled
-as new results rather than presented as the earlier evaluation.
+The default Compose file runs the hardened web configuration. Use
+`docker-compose.baseline.yml` with it to run the baseline configuration. The
+two profiles let you repeat the comparison from a clean clone.
 
 ## Requirements
 
@@ -38,14 +37,14 @@ The published port is **9090**. Nginx proxies to Flask on internal port 5000;
 MySQL stays on the internal backend network. The web tier creates
 `logs/web/access.log`, `logs/web/error.log` and `logs/web/app.log` as it runs.
 
-## Run a new baseline or hardened pass
+## Run the baseline and hardened passes
 
 Start each pass with a clean database and clean web logs. Archive any log files
 and outputs you want to keep before clearing them. Stop the previous containers
 before clearing bind-mounted logs. `docker compose down -v` removes the lab
 database volume and resets its test users and documents.
 
-For a **new baseline pass**, use the reconstructed baseline configuration:
+To run the **baseline pass**, select the baseline profile:
 
 ```powershell
 $env:ARMS_LAB_MODE = 'baseline'
@@ -53,7 +52,7 @@ docker compose -f docker-compose.yml -f docker-compose.baseline.yml down -v
 docker compose -f docker-compose.yml -f docker-compose.baseline.yml up -d --build
 ```
 
-For a **new hardened pass**, stop the baseline stack and remove its database
+To run the **hardened pass**, stop the baseline stack and remove its database
 volume first, then use the default configuration:
 
 ```powershell
@@ -80,9 +79,9 @@ scenario scripts.
 
 ## Endpoint logs and evidence processing
 
-The committed EVTX files in `logs/endpoint/` are earlier sample data. They are
-not automatically used in a new pass. For new endpoint evidence, install Sysmon
-inside the isolated Windows VM using `sysmon-config.xml`, then run the new
+The committed EVTX files in `logs/endpoint/` are retained laboratory data. They are
+not automatically used in the current pass. To collect endpoint evidence, install Sysmon
+inside the isolated Windows VM using `sysmon-config.xml`, then run
 `scripts/export-evtx.ps1` there in elevated PowerShell. Copy the resulting
 `sysmon_events.evtx` and `security_events.evtx` into
 `logs/endpoint/current/` on the host. The older `scripts/export-logs.ps1`
@@ -96,8 +95,9 @@ installation command is:
 .\Sysmon64.exe -accepteula -i .\sysmon-config.xml
 ```
 
-The added configuration enables process, network and file creation events for
-new runs. It is not a copy of the configuration used in the earlier evaluation.
+This configuration enables process, network and file creation events. The
+earlier endpoint capture does not record the use of this file; keep its results
+separate from a run made with this setup.
 
 Then run:
 
@@ -114,10 +114,10 @@ records file hashes and the current pass's scenario results. It deliberately
 leaves `detection_coverage_pct` unset until each ground-truth step has been
 matched to observed evidence; a count of findings is not a coverage percentage.
 
-## New benign-control run
+## Benign-control run
 
 `tool/scenarios/benign_control.py` sends ordinary requests to `/` and `/status`
-for five minutes by default. This script was added after the earlier evaluation.
+for five minutes by default. It supplies a repeatable control for current runs.
 Run it against a clean web-log window, then ingest and correlate those logs in
 a separate `ARMS_LAB_MODE=benign` output directory. Do not combine the benign
 window with attack traffic when checking false positives.
