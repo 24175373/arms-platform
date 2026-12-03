@@ -1,10 +1,12 @@
 tool/venv/
+.venv/
 __pycache__/
 *.pyc
 *.pyo
 .env
 logs/web/*.log
 logs/endpoint/*.json
+logs/endpoint/current/
 logs/network/*
 outputs/*
 db_data/

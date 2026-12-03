@@ -1,5 +1,5 @@
 """
-ARMS - Phase 2: Baseline Security Control Checks
+ARMS - Phase 2: Security Control Checks
 Checks: TLS, open ports, HTTP security headers, admin exposure, server info disclosure
 """
 
@@ -8,12 +8,19 @@ import ssl
 import requests
 import json
 import datetime
+import os
+from pathlib import Path
 
-TARGET_HOST = "localhost"
-TARGET_PORT = 9090
+TARGET_HOST = os.environ.get("ARMS_TARGET_HOST", "localhost")
+TARGET_PORT = int(os.environ.get("ARMS_TARGET_PORT", "9090"))
 BASE_URL = f"http://{TARGET_HOST}:{TARGET_PORT}"
+LAB_MODE = os.environ.get("ARMS_LAB_MODE", "hardened").lower()
+OUTPUT_DIR = Path(os.environ.get("ARMS_OUTPUT_DIR", f"outputs/{LAB_MODE}"))
 
 RESULTS = []
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
 
 def record(check_id, name, status, detail, recommendation=""):
     result = {
@@ -22,11 +29,11 @@ def record(check_id, name, status, detail, recommendation=""):
         "status": status,  # PASS / FAIL / WARN
         "detail": detail,
         "recommendation": recommendation,
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z"
+        "timestamp": utc_now()
     }
     RESULTS.append(result)
-    icon = "✓" if status == "PASS" else ("✗" if status == "FAIL" else "!")
-    print(f"  [{icon}] {name}: {status} — {detail}")
+    icon = "OK" if status == "PASS" else ("X" if status == "FAIL" else "!")
+    print(f"  [{icon}] {name}: {status} - {detail}")
 
 def check_tls():
     print("\n[1] TLS / HTTPS Check")
@@ -47,20 +54,20 @@ def check_open_ports():
         443: "HTTPS",
         3306: "MySQL (should NOT be exposed)",
         5000: "Flask direct (should NOT be exposed)",
-        9090: "Reverse proxy entry point (expected open)"
+        TARGET_PORT: "Reverse proxy entry point (expected open)"
     }
     for port, desc in ports.items():
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         s.settimeout(1)
         result = s.connect_ex((TARGET_HOST, port))
         s.close()
-        if port == 9090:
+        if port == TARGET_PORT:
             status = "PASS" if result == 0 else "FAIL"
             detail = f"Port {port} ({desc}) is {'open' if result == 0 else 'closed'}"
             record("C02a", f"Port {port} open", status, detail)
         elif port in (3306, 5000):
             status = "PASS" if result != 0 else "FAIL"
-            detail = f"Port {port} ({desc}) is {'closed — good' if result != 0 else 'OPEN — exposed to host'}"
+            detail = f"Port {port} ({desc}) is {'closed - good' if result != 0 else 'OPEN - exposed to host'}"
             rec = f"Restrict port {port} to internal Docker network only. Do not bind to host." if result == 0 else ""
             record(f"C02b-{port}", f"Port {port} not exposed", status, detail, rec)
         else:
@@ -114,9 +121,12 @@ def check_admin_exposure():
             record("C05", "Admin Panel Authentication", "FAIL",
                    f"/admin returned HTTP 200 with no authentication (body length: {len(resp.content)} bytes)",
                    "Require authentication for /admin. Return 401/403 or redirect to login.")
+        elif resp.status_code in (401, 403):
+            record("C05", "Admin Panel Authentication", "PASS",
+                   f"/admin rejected unauthenticated access (HTTP {resp.status_code})")
         elif resp.status_code in (301, 302):
             record("C05", "Admin Panel Authentication", "PASS",
-                   f"/admin redirects to login (HTTP {resp.status_code})")
+                   f"/admin redirected unauthenticated access (HTTP {resp.status_code})")
         else:
             record("C05", "Admin Panel Authentication", "WARN",
                    f"/admin returned HTTP {resp.status_code}")
@@ -126,27 +136,28 @@ def check_admin_exposure():
 def save_results():
     output = {
         "tool": "ARMS Checks Module",
+        "configuration": LAB_MODE,
         "target": BASE_URL,
-        "run_timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "run_timestamp": utc_now(),
         "total_checks": len(RESULTS),
         "passed": sum(1 for r in RESULTS if r["status"] == "PASS"),
         "failed": sum(1 for r in RESULTS if r["status"] == "FAIL"),
         "warnings": sum(1 for r in RESULTS if r["status"] == "WARN"),
         "results": RESULTS
     }
-    outfile = "outputs\\baseline_checks.json"
-    import os
-    os.makedirs("outputs", exist_ok=True)
+    outfile = OUTPUT_DIR / "checks.json"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(outfile, "w") as f:
         json.dump(output, f, indent=2)
     print(f"\n  Results saved to {outfile}")
     return output
 
 def run():
+    RESULTS.clear()
     print("=" * 60)
-    print("  ARMS — Baseline Security Control Checks")
+    print("  ARMS - Security Control Checks")
     print(f"  Target: {BASE_URL}")
-    print(f"  Time:   {datetime.datetime.utcnow().isoformat()}Z")
+    print(f"  Time:   {utc_now()}")
     print("=" * 60)
     check_tls()
     check_open_ports()

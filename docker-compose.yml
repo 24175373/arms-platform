@@ -9,7 +9,7 @@ services:
       MYSQL_USER: appuser
       MYSQL_PASSWORD: apppass123
     volumes:
-      - ./docker/webapp/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./docker/webapp/init_hardened.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - db_data:/var/lib/mysql
     networks:
       - backend
@@ -29,6 +29,7 @@ services:
       DB_PASS: apppass123
       DB_NAME: armsdb
       SECRET_KEY: change-this-in-production
+      ARMS_LAB_MODE: hardened
     volumes:
       - ./logs/web:/var/log/webapp
     depends_on:

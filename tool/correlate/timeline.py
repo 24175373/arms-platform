@@ -6,9 +6,14 @@ Builds a unified investigation timeline from normalised events.
 import json
 import os
 import datetime
+import re
+from collections import defaultdict
+from pathlib import Path
 
-INPUT_FILE = "outputs\\normalised_events.json"
-OUTPUT_FILE = "outputs\\timeline.json"
+LAB_MODE = os.environ.get("ARMS_LAB_MODE", "hardened").lower()
+OUTPUT_DIR = Path(os.environ.get("ARMS_OUTPUT_DIR", f"outputs/{LAB_MODE}"))
+INPUT_FILE = OUTPUT_DIR / "normalised_events.json"
+OUTPUT_FILE = OUTPUT_DIR / "timeline.json"
 
 SUSPICIOUS_PATHS = ["/admin", "/admin/export"]
 SUSPICIOUS_PATTERNS = [
@@ -19,15 +24,46 @@ SUSPICIOUS_PATTERNS = [
 ]
 
 
-def detect_rapid_requests(events):
+def event_time(event):
+    """Return a UTC event time, or None when the source has no usable time."""
+    raw = event.get("timestamp_utc")
+    if not raw:
+        return None
+    try:
+        value = datetime.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        return value if value.tzinfo else value.replace(tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
+def detect_rapid_requests(events, threshold=5, window_seconds=5):
+    """Flag five requests to the same URI from one IP within five seconds."""
+    grouped = defaultdict(list)
+    for event in events:
+        if event.get("source") != "nginx_access":
+            continue
+        stamp = event_time(event)
+        if stamp is not None:
+            grouped[(event.get("src_ip"), event.get("path", "").split("?", 1)[0])].append(stamp)
+
     findings = []
-    nginx = [e for e in events if e.get("source") == "nginx_access"]
-    if len(nginx) >= 5:
-        findings.append({
-            "type": "rapid_requests",
-            "detail": f"{len(nginx)} HTTP requests detected — potential automated access pattern",
-            "severity": "MEDIUM"
-        })
+    for (source_ip, path), stamps in grouped.items():
+        stamps.sort()
+        for index in range(len(stamps) - threshold + 1):
+            first, last = stamps[index], stamps[index + threshold - 1]
+            span = (last - first).total_seconds()
+            if 0 <= span <= window_seconds:
+                findings.append({
+                    "type": "rapid_requests",
+                    "detail": f"{threshold} requests to {path} from {source_ip} within {span:.3f} seconds",
+                    "severity": "MEDIUM",
+                    "timestamp": last.isoformat(),
+                    "src_ip": source_ip,
+                    "path": path,
+                    "count": threshold,
+                    "window_seconds": span,
+                })
+                break
     return findings
 
 
@@ -39,7 +75,7 @@ def detect_admin_access(events):
     for e in admin_hits:
         findings.append({
             "type": "admin_access",
-            "detail": f"Admin path accessed: {e.get('path')} — status {e.get('status_code')} from {e.get('src_ip')}",
+            "detail": f"Admin path accessed: {e.get('path')} - status {e.get('status_code')} from {e.get('src_ip')}",
             "severity": "HIGH" if e.get("status_code") == 200 else "MEDIUM",
             "timestamp": e.get("timestamp_utc"),
             "src_ip": e.get("src_ip")
@@ -62,19 +98,35 @@ def detect_auth_failures(events):
     return findings
 
 
-def detect_bulk_download(events):
+def detect_bulk_download(events, threshold=3, window_seconds=10):
+    """Flag three distinct successful document downloads from one IP in ten seconds."""
+    grouped = defaultdict(list)
+    for event in events:
+        if event.get("source") != "nginx_access" or event.get("status_code") != 200:
+            continue
+        path = event.get("path", "").split("?", 1)[0]
+        match = re.fullmatch(r"/documents/download/(\d+)", path)
+        stamp = event_time(event)
+        if match and stamp is not None:
+            grouped[event.get("src_ip")].append((stamp, match.group(1)))
+
     findings = []
-    downloads = [e for e in events
-                 if e.get("source") == "nginx_access"
-                 and "/documents/download/" in e.get("path", "")
-                 and e.get("status_code") == 200]
-    if len(downloads) >= 2:
-        findings.append({
-            "type": "bulk_download",
-            "detail": f"{len(downloads)} document downloads in session — potential data staging",
-            "severity": "HIGH",
-            "count": len(downloads)
-        })
+    for source_ip, downloads in grouped.items():
+        downloads.sort(key=lambda item: item[0])
+        for index, (first, _) in enumerate(downloads):
+            window = [(stamp, document_id) for stamp, document_id in downloads[index:]
+                      if 0 <= (stamp - first).total_seconds() <= window_seconds]
+            distinct_ids = {document_id for _, document_id in window}
+            if len(distinct_ids) >= threshold:
+                findings.append({
+                    "type": "bulk_download",
+                    "detail": f"{len(distinct_ids)} distinct documents downloaded by {source_ip} within ten seconds",
+                    "severity": "HIGH",
+                    "timestamp": window[-1][0].isoformat(),
+                    "src_ip": source_ip,
+                    "document_count": len(distinct_ids),
+                })
+                break
     return findings
 
 
@@ -118,7 +170,7 @@ def run():
             print(f"  [!] {name}: {len(findings)} finding(s)")
             all_findings.extend(findings)
         else:
-            print(f"  [✓] {name}: no anomalies")
+            print(f"  [OK] {name}: no anomalies")
 
     # Save output
     output = {
@@ -131,7 +183,7 @@ def run():
         "timeline": timeline
     }
 
-    os.makedirs("outputs", exist_ok=True)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_FILE, "w") as f:
         json.dump(output, f, indent=2)
 

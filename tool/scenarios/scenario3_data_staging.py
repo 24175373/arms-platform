@@ -7,8 +7,11 @@ import requests
 import datetime
 import json
 import os
+from pathlib import Path
 
-BASE_URL = "http://localhost:9090"
+BASE_URL = os.environ.get("ARMS_BASE_URL", "http://localhost:9090").rstrip("/")
+LAB_MODE = os.environ.get("ARMS_LAB_MODE", "hardened").lower()
+OUTPUT_DIR = Path(os.environ.get("ARMS_OUTPUT_DIR", f"outputs/{LAB_MODE}"))
 GROUND_TRUTH_STEPS = 5
 EVIDENCE = []
 
@@ -28,6 +31,7 @@ def log(step_id, action, result, detail, indicator=None):
 
 
 def run():
+    EVIDENCE.clear()
     print("=" * 60)
     print("  ARMS - Scenario 3: Data Staging and Transfer")
     print(f"  Target: {BASE_URL}")
@@ -44,7 +48,7 @@ def run():
             allow_redirects=False,
             timeout=5
         )
-        if r.status_code in (302, 200):
+        if r.status_code == 302:
             log(1, "Authentication", "SUCCESS",
                 f"HTTP {r.status_code} - logged in as admin",
                 f"POST /login {r.status_code} - session established")
@@ -94,7 +98,7 @@ def run():
             pass
 
     if staged:
-        log(3, "Bulk document download", "SUCCESS",
+        log(3, "Bulk document download", "SUCCESS" if len(staged) == 3 else "PARTIAL",
             f"Downloaded {len(staged)} documents: IDs {staged}",
             f"GET /documents/download/[1-3] 200 - bulk access pattern")
     else:
@@ -140,7 +144,8 @@ def run():
             responses.append(r.status_code)
 
         success_count = responses.count(200)
-        log(5, "Rapid repeated requests (exfiltration pattern)", "SUCCESS",
+        result = "SUCCESS" if success_count == 5 else ("PARTIAL" if success_count else "BLOCKED")
+        log(5, "Rapid repeated requests (exfiltration pattern)", result,
             f"{success_count}/5 requests succeeded - rapid access pattern logged",
             "GET /status x5 rapid - anomalous request frequency indicator")
     except Exception as e:
@@ -160,8 +165,8 @@ def run():
         "evidence": EVIDENCE
     }
 
-    os.makedirs("outputs", exist_ok=True)
-    outfile = "outputs\\scenario3_evidence.json"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    outfile = OUTPUT_DIR / "scenario3_evidence.json"
     with open(outfile, "w") as f:
         json.dump(output, f, indent=2)
 

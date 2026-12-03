@@ -8,31 +8,31 @@ import json
 import os
 import hashlib
 import datetime
+from pathlib import Path
 
-OUTPUTS_DIR = "outputs"
-CHECKS_FILE = "outputs\\baseline_checks.json"
-TIMELINE_FILE = "outputs\\timeline.json"
-S1_FILE = "outputs\\scenario1_evidence.json"
-S2_FILE = "outputs\\scenario2_evidence.json"
-S3_FILE = "outputs\\scenario3_evidence.json"
+LAB_MODE = os.environ.get("ARMS_LAB_MODE", "hardened").lower()
+OUTPUTS_DIR = Path(os.environ.get("ARMS_OUTPUT_DIR", f"outputs/{LAB_MODE}"))
+CHECKS_FILE = OUTPUTS_DIR / "checks.json"
+TIMELINE_FILE = OUTPUTS_DIR / "timeline.json"
+S1_FILE = OUTPUTS_DIR / "scenario1_evidence.json"
+S2_FILE = OUTPUTS_DIR / "scenario2_evidence.json"
+S3_FILE = OUTPUTS_DIR / "scenario3_evidence.json"
 
 
 def sha256_file(filepath):
     h = hashlib.sha256()
     try:
         with open(filepath, "rb") as f:
-            h.update(f.read())
+            for chunk in iter(lambda: f.read(8192), b""):
+                h.update(chunk)
         return h.hexdigest()
     except Exception:
         return "unavailable"
 
 
 def load_json(filepath):
-    try:
-        with open(filepath, "r") as f:
-            return json.load(f)
-    except Exception:
-        return {}
+    with open(filepath, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def generate_assurance_report(checks, s1, s2, s3):
@@ -48,17 +48,18 @@ def generate_assurance_report(checks, s1, s2, s3):
         r for r in checks.get("results", [])
         if r["status"] == "FAIL"
     ]
+    failed_names = ", ".join(r.get("name", r.get("check_id", "unknown")) for r in failed_checks)
+    finding_sentence = f"Failing checks: {failed_names}." if failed_names else "No failing checks were recorded."
 
     report = {
         "report_type": "Security Assurance Report",
+        "configuration": LAB_MODE,
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "target": checks.get("target", "http://localhost:9090"),
         "executive_summary": (
             f"The ARMS automated security control check identified {failed} failing "
-            f"controls out of {total} checks performed against the target environment. "
-            f"The overall pass rate is {pass_rate}%. "
-            f"Key findings include missing HTTP security headers, server version "
-            f"disclosure, and unauthenticated administrative access."
+            f"{'check' if failed == 1 else 'checks'} out of {total} performed against the target environment. "
+            f"The overall pass rate is {pass_rate}%. {finding_sentence}"
         ),
         "control_summary": {
             "total_checks": total,
@@ -68,16 +69,9 @@ def generate_assurance_report(checks, s1, s2, s3):
             "pass_rate_pct": pass_rate
         },
         "scenario_attack_success_rates": {
-            "baseline": {
-                "S1_web_misconfiguration": 100.0,
-                "S2_credential_misuse": 100.0,
-                "S3_data_staging": 100.0
-            },
-            "hardened": {
-                "S1_web_misconfiguration": s1.get("attack_success_rate_pct", "N/A"),
-                "S2_credential_misuse": s2.get("attack_success_rate_pct", "N/A"),
-                "S3_data_staging": s3.get("attack_success_rate_pct", "N/A")
-            }
+            "S1_web_misconfiguration": s1.get("attack_success_rate_pct"),
+            "S2_credential_misuse": s2.get("attack_success_rate_pct"),
+            "S3_data_staging": s3.get("attack_success_rate_pct"),
         },
         "failed_controls": [
             {
@@ -95,7 +89,7 @@ def generate_assurance_report(checks, s1, s2, s3):
         ]
     }
 
-    outfile = os.path.join(OUTPUTS_DIR, "report_assurance.json")
+    outfile = OUTPUTS_DIR / "report_assurance.json"
     with open(outfile, "w") as f:
         json.dump(report, f, indent=2)
     print(f"  Saved: {outfile}")
@@ -117,41 +111,39 @@ def generate_detection_readiness_report(timeline, s1, s2, s3):
     high = sum(1 for f in findings if f.get("severity") == "HIGH")
     medium = sum(1 for f in findings if f.get("severity") == "MEDIUM")
 
-    s1_steps = s1.get("ground_truth_steps", 5)
-    s2_steps = s2.get("ground_truth_steps", 5)
-    s3_steps = s3.get("ground_truth_steps", 5)
-    total_steps = s1_steps + s2_steps + s3_steps
-
-    detection_coverage = round(total_findings / total_steps * 100, 1) if total_steps > 0 else 0
+    sources = {event.get("source") for event in timeline.get("timeline", [])}
+    endpoint_ingested = bool(sources & {"sysmon", "security_log"})
+    gaps = [
+        "No application-layer rate limiting; repeated requests can be detected after the event but are not blocked.",
+        "No live alerting pipeline; findings are produced after log collection.",
+    ]
+    if not endpoint_ingested:
+        gaps.insert(0, "No Sysmon or Windows Security events were ingested in this run.")
 
     report = {
         "report_type": "Detection Readiness Report",
+        "configuration": LAB_MODE,
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "executive_summary": (
             f"Correlation analysis of {total_events} ingested events produced "
             f"{total_findings} findings across {len(finding_types)} detection categories. "
             f"{high} findings were classified HIGH severity and {medium} MEDIUM severity. "
-            f"Estimated detection coverage across all scenario ground-truth steps: "
-            f"{detection_coverage}%."
+            "Step-level detection coverage is not inferred from the number of findings."
         ),
         "event_summary": {
             "total_events_ingested": total_events,
             "total_findings": total_findings,
             "high_severity": high,
             "medium_severity": medium,
-            "detection_coverage_pct": detection_coverage
+            "detection_coverage_pct": None,
+            "coverage_note": "Requires a verified mapping of each ground-truth step to observed evidence."
         },
         "findings_by_type": finding_types,
-        "detection_gaps": [
-            "No endpoint (Sysmon/Windows Event Log) telemetry ingested yet — "
-            "process creation and file access events not covered.",
-            "No rate-limiting detection — rapid repeated requests not blocked.",
-            "No alerting pipeline — findings are post-hoc, not real-time."
-        ],
+        "detection_gaps": gaps,
         "findings_detail": findings
     }
 
-    outfile = os.path.join(OUTPUTS_DIR, "report_detection_readiness.json")
+    outfile = OUTPUTS_DIR / "report_detection_readiness.json"
     with open(outfile, "w") as f:
         json.dump(report, f, indent=2)
     print(f"  Saved: {outfile}")
@@ -163,7 +155,7 @@ def generate_evidence_pack(s1, s2, s3, checks, timeline):
 
     evidence_files = {
         "baseline_checks": CHECKS_FILE,
-        "normalised_events": "outputs\\normalised_events.json",
+        "normalised_events": OUTPUTS_DIR / "normalised_events.json",
         "timeline": TIMELINE_FILE,
         "scenario1_evidence": S1_FILE,
         "scenario2_evidence": S2_FILE,
@@ -173,53 +165,51 @@ def generate_evidence_pack(s1, s2, s3, checks, timeline):
     integrity = {}
     for name, path in evidence_files.items():
         integrity[name] = {
-            "path": path,
+            "path": str(path),
             "sha256": sha256_file(path),
             "exists": os.path.exists(path)
         }
 
     expected_artifacts = list(evidence_files.keys())
     present = sum(1 for v in integrity.values() if v["exists"])
-    completeness = round(present / len(expected_artifacts) * 100, 1)
+    file_presence = round(present / len(expected_artifacts) * 100, 1)
+    sources = {event.get("source") for event in timeline.get("timeline", [])}
+    endpoint_ingested = bool(sources & {"sysmon", "security_log"})
 
     pack = {
         "report_type": "Incident Evidence Pack",
+        "configuration": LAB_MODE,
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "evidence_completeness_pct": completeness,
+        "file_presence_pct": file_presence,
         "artifacts_expected": len(expected_artifacts),
         "artifacts_present": present,
         "integrity_manifest": integrity,
         "scenario_summaries": {
             "S1_web_misconfiguration": {
-                "baseline_attack_success_rate": 100.0,
-                "hardened_attack_success_rate": s1.get(
-                    "attack_success_rate_pct", "N/A"),
+                "attack_success_rate_pct": s1.get("attack_success_rate_pct"),
                 "steps": s1.get("ground_truth_steps", 5),
-                "evidence_file": S1_FILE
+                "evidence_file": str(S1_FILE)
             },
             "S2_credential_misuse": {
-                "baseline_attack_success_rate": 100.0,
-                "hardened_attack_success_rate": s2.get(
-                    "attack_success_rate_pct", "N/A"),
+                "attack_success_rate_pct": s2.get("attack_success_rate_pct"),
                 "steps": s2.get("ground_truth_steps", 5),
-                "evidence_file": S2_FILE
+                "evidence_file": str(S2_FILE)
             },
             "S3_data_staging": {
-                "baseline_attack_success_rate": 100.0,
-                "hardened_attack_success_rate": s3.get(
-                    "attack_success_rate_pct", "N/A"),
+                "attack_success_rate_pct": s3.get("attack_success_rate_pct"),
                 "steps": s3.get("ground_truth_steps", 5),
-                "evidence_file": S3_FILE
+                "evidence_file": str(S3_FILE)
             }
         },
         "collection_notes": (
-            "All evidence is synthetic, generated within an isolated laboratory "
-            "environment. SHA-256 hashes confirm integrity at time of collection. "
-            "Endpoint telemetry (Sysmon/Windows Event Log) pending VM setup."
+            "Evidence files were generated in an isolated laboratory. The manifest hashes "
+            "the input files at report generation time. "
+            + ("Endpoint events were ingested; attribution to scenario steps requires timestamp matching."
+               if endpoint_ingested else "No endpoint events were ingested in this run.")
         )
     }
 
-    outfile = os.path.join(OUTPUTS_DIR, "report_evidence_pack.json")
+    outfile = OUTPUTS_DIR / "report_evidence_pack.json"
     with open(outfile, "w") as f:
         json.dump(pack, f, indent=2)
     print(f"  Saved: {outfile}")
@@ -238,7 +228,7 @@ def run():
     s2 = load_json(S2_FILE)
     s3 = load_json(S3_FILE)
 
-    os.makedirs(OUTPUTS_DIR, exist_ok=True)
+    OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
 
     f1 = generate_assurance_report(checks, s1, s2, s3)
     f2 = generate_detection_readiness_report(timeline, s1, s2, s3)

@@ -7,14 +7,19 @@ import json
 import os
 import datetime
 import hashlib
+from pathlib import Path
 from Evtx.Evtx import Evtx
 import xml.etree.ElementTree as ET
 
-NGINX_LOG = "logs\\web\\access.log"
-APP_LOG = "logs\\web\\app.log"
-SYSMON_EVTX = "logs\\endpoint\\sysmon_events.evtx"
-SECURITY_EVTX = "logs\\endpoint\\security_events.evtx"
-OUTPUT_FILE = "outputs\\normalised_events.json"
+WEB_LOG_DIR = Path(os.environ.get("ARMS_WEB_LOG_DIR", "logs/web"))
+ENDPOINT_LOG_DIR = Path(os.environ.get("ARMS_ENDPOINT_LOG_DIR", "logs/endpoint/current"))
+NGINX_LOG = WEB_LOG_DIR / "access.log"
+APP_LOG = WEB_LOG_DIR / "app.log"
+SYSMON_EVTX = ENDPOINT_LOG_DIR / "sysmon_events.evtx"
+SECURITY_EVTX = ENDPOINT_LOG_DIR / "security_events.evtx"
+LAB_MODE = os.environ.get("ARMS_LAB_MODE", "hardened").lower()
+OUTPUT_DIR = Path(os.environ.get("ARMS_OUTPUT_DIR", f"outputs/{LAB_MODE}"))
+OUTPUT_FILE = OUTPUT_DIR / "normalised_events.json"
 EVENTS = []
 
 def sha256_file(filepath):
@@ -143,7 +148,7 @@ def parse_evtx(filepath, source_label):
         print(f"   [!] File not found: {filepath}")
 
 def save_events():
-    os.makedirs("outputs", exist_ok=True)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     output = {
         "tool": "ARMS Ingest Module",
         "run_timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -168,6 +173,7 @@ def save_events():
     return output
 
 def run():
+    EVENTS.clear()
     print("=" * 60)
     print("  ARMS - Log Ingestion and Normalisation")
     print(f"  Time: {datetime.datetime.now(datetime.timezone.utc).isoformat()}")

@@ -1,0 +1,12 @@
+# Reconstructed baseline for new, controlled lab runs. The original baseline
+# configuration used for the dissertation was not preserved in Git history.
+services:
+  db:
+    volumes:
+      - ./docker/webapp/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  webapp:
+    environment:
+      ARMS_LAB_MODE: baseline
+  proxy:
+    volumes:
+      - ./docker/nginx/nginx.baseline.conf:/etc/nginx/conf.d/default.conf:ro

@@ -6,6 +6,9 @@ import time
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'insecure-default-key')
+LAB_MODE = os.environ.get('ARMS_LAB_MODE', 'hardened').lower()
+if LAB_MODE not in ('baseline', 'hardened'):
+    raise ValueError('ARMS_LAB_MODE must be baseline or hardened')
 
 # Configure application logging
 os.makedirs('/var/log/webapp', exist_ok=True)
@@ -150,7 +153,7 @@ def status():
 @app.route('/admin')
 def admin_panel():
     app.logger.warning(f"Admin panel accessed|user={session.get('user', 'NONE')}|{request.remote_addr}")
-    if 'user' not in session or session.get('role') != 'admin':
+    if LAB_MODE == 'hardened' and ('user' not in session or session.get('role') != 'admin'):
         app.logger.warning(f"Admin access DENIED|user={session.get('user','NONE')}|{request.remote_addr}")
         return "Access Denied", 403
     db = get_db()
@@ -171,7 +174,7 @@ def admin_panel():
 @app.route('/admin/export')
 def admin_export():
     app.logger.warning(f"Admin data export|user={session.get('user', 'NONE')}|{request.remote_addr}")
-    if 'user' not in session or session.get('role') != 'admin':
+    if LAB_MODE == 'hardened' and ('user' not in session or session.get('role') != 'admin'):
         app.logger.warning(f"Admin export DENIED|user={session.get('user','NONE')}|{request.remote_addr}")
         return "Access Denied", 403
     db = get_db()

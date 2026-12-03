@@ -7,8 +7,11 @@ import requests
 import datetime
 import json
 import os
+from pathlib import Path
 
-BASE_URL = "http://localhost:9090"
+BASE_URL = os.environ.get("ARMS_BASE_URL", "http://localhost:9090").rstrip("/")
+LAB_MODE = os.environ.get("ARMS_LAB_MODE", "hardened").lower()
+OUTPUT_DIR = Path(os.environ.get("ARMS_OUTPUT_DIR", f"outputs/{LAB_MODE}"))
 GROUND_TRUTH_STEPS = 5
 EVIDENCE = []
 
@@ -28,6 +31,7 @@ def log(step_id, action, result, detail, indicator=None):
 
 
 def run():
+    EVIDENCE.clear()
     print("=" * 60)
     print("  ARMS - Scenario 2: Credential/Session Misuse")
     print(f"  Target: {BASE_URL}")
@@ -53,7 +57,7 @@ def run():
                 allow_redirects=False,
                 timeout=5
             )
-            if r.status_code not in (401, 403):
+            if r.status_code == 302:
                 found = True
                 found_cred = (u, p)
                 break
@@ -66,8 +70,8 @@ def run():
             "POST /login - multiple attempts then success")
     else:
         log(1, "Credential stuffing", "BLOCKED",
-            f"Tried {len(creds)} pairs - all returned 401",
-            "POST /login 401 - all attempts failed")
+            f"Tried {len(creds)} pairs - no login redirect was received",
+            "POST /login - no successful authentication")
 
     # Step 2: Login with known credentials
     print("\n[Phase: Login with Stolen Credentials]")
@@ -79,9 +83,9 @@ def run():
             allow_redirects=False,
             timeout=5
         )
-        if r.status_code in (302, 200):
+        if r.status_code == 302:
             log(2, "Login with valid credentials", "SUCCESS",
-                f"HTTP {r.status_code} - authenticated as admin",
+                f"HTTP {r.status_code} - login redirect and session cookie issued",
                 f"POST /login {r.status_code} - session cookie issued")
         else:
             log(2, "Login with valid credentials", "BLOCKED",
@@ -170,8 +174,8 @@ def run():
         "evidence": EVIDENCE
     }
 
-    os.makedirs("outputs", exist_ok=True)
-    outfile = "outputs\\scenario2_evidence.json"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    outfile = OUTPUT_DIR / "scenario2_evidence.json"
     with open(outfile, "w") as f:
         json.dump(output, f, indent=2)
 
