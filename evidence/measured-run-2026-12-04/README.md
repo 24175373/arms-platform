@@ -37,7 +37,9 @@ Each trial began with the archived hardened web logs and ended when ingest,
 correlate and report had written their outputs. The measured median was 2.008
 seconds. Analyst review was outside this timed task.
 
-The paired web passes did not ingest Windows endpoint records. The EVTX files
-in the repository's `logs/endpoint/` directory are a separate parser-validation
-input. Their timestamps are outside the web scenario windows, so their events
-are not added to the counts above or attributed to scenario actions.
+The paired web passes did not ingest Windows endpoint records. The
+`endpoint/` directory records aggregate outcomes from a Windows VM exercise
+against the hardened app. The raw Sysmon and Security EVTX files contain VM
+account and machine details and are retained outside this public repository.
+Their 2,245 records include VM setup activity, so they are not
+added to the web totals above or used to score the paired web steps.

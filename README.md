@@ -84,11 +84,15 @@ scenario scripts.
 ## Endpoint logs and evidence processing
 
 The EVTX files in `logs/endpoint/` provide sample Windows records for checking
-the parser. For a scenario run, collect endpoint logs during the same test
-window. Install Sysmon inside the isolated Windows VM using
-`sysmon-config.xml`, then run `scripts/export-evtx.ps1` in elevated PowerShell.
-Copy the resulting `sysmon_events.evtx` and `security_events.evtx` into
-`logs/endpoint/current/` on the host. The ingest module reads EVTX files.
+the parser. The Windows VM exercise in
+`evidence/measured-run-2026-12-04/endpoint/` records aggregate outcomes and
+SHA-256 hashes for a new Sysmon and Security export. The raw endpoint events
+remain outside this public repository because they contain VM account and
+machine details. Install Sysmon
+inside the isolated VM using `sysmon-config.xml`, then run
+`scripts/export-evtx.ps1` in elevated PowerShell. Copy the resulting
+`sysmon_events.evtx` and `security_events.evtx` into
+`logs/endpoint/current/` on the host for an ingest pass.
 
 After copying the Sysmon executable and this configuration into the VM, the
 installation command is:
@@ -97,9 +101,22 @@ installation command is:
 .\Sysmon64.exe -accepteula -i .\sysmon-config.xml
 ```
 
-This configuration enables process, network and file creation events. Keep each
-scenario profile's exported EVTX files with its matching web logs so the event
-counts and timestamps can be checked together.
+This configuration enables process, network and file creation events. To test
+cross-source event links, collect EVTX in the same window as the web scenario
+and record both sets of timestamps.
+
+For the documented VM exercise, the hardened app was reachable from the VM at
+`http://192.168.56.1:9090`. The export command inside the VM was:
+
+```powershell
+C:\ARMS\export-evtx.ps1 -ExportPath C:\ARMS\logs
+```
+
+The two files were copied from `C:\ARMS\logs` to the host through VirtualBox
+guest control. The export includes VM setup activity, so its 2,245 endpoint
+records test collection and parsing. They are not part of the paired web
+scenario totals. The public evidence directory gives aggregate counts and
+SHA-256 digests; it does not contain the raw VM events.
 
 Then run:
 

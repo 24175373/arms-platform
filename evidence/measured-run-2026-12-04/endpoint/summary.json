@@ -1,0 +1,12 @@
+{
+  "run_date": "2026-12-04",
+  "environment": "Windows 11 Enterprise Evaluation VM; hardened ARMS web profile",
+  "control_checks": {"pass": 10, "fail": 1, "warn": 3},
+  "scenario_completed_steps": {"scenario_1": 1, "scenario_2": 0, "scenario_3": 1, "steps_per_scenario": 5},
+  "endpoint_ingest": {"sysmon_records": 930, "security_records": 1315, "normalised_records": 2245},
+  "evtx_sha256": {
+    "sysmon_events.evtx": "c598954c95d6e0f3c6fa46b76cc8d8a47d574bd62c0cc30497667152bd978c59",
+    "security_events.evtx": "a4b1310052d099c19d17b21a13649e76db2f56816131745dd123a57b7e34dc94"
+  },
+  "scope": "Endpoint collection and parsing; separate from paired web scoring"
+}
