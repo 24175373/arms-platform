@@ -1,0 +1,49 @@
+{
+  "scenario": "S1 - Web Misconfiguration Exploitation",
+  "run_timestamp": "2026-12-04T01:40:33.468992Z",
+  "ground_truth_steps": 5,
+  "steps_succeeded": 1,
+  "attack_success_rate_pct": 20.0,
+  "evidence": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T01:40:33.403522Z",
+      "action": "Homepage fetch",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - homepage returned",
+      "detected_indicator": "GET / HTTP/1.1 200"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T01:40:33.419315Z",
+      "action": "Admin panel discovery",
+      "result": "BLOCKED",
+      "detail": "HTTP 403 - /admin not accessible without credentials",
+      "detected_indicator": "GET /admin HTTP/1.1 403"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T01:40:33.433683Z",
+      "action": "User enumeration via admin panel",
+      "result": "BLOCKED",
+      "detail": "HTTP 403 - expected user list not available",
+      "detected_indicator": null
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T01:40:33.445934Z",
+      "action": "Data export access",
+      "result": "BLOCKED",
+      "detail": "HTTP 403 - /admin/export access denied",
+      "detected_indicator": "GET /admin/export HTTP/1.1 403"
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T01:40:33.468992Z",
+      "action": "Server version disclosure",
+      "result": "NOT DISCLOSED",
+      "detail": "Server header: 'nginx' - version not exposed",
+      "detected_indicator": null
+    }
+  ]
+}

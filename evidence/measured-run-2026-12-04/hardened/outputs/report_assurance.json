@@ -1,0 +1,30 @@
+{
+  "report_type": "Security Assurance Report",
+  "configuration": "hardened",
+  "generated": "2026-12-04T03:22:46.920403+00:00",
+  "target": "http://localhost:9090",
+  "executive_summary": "The ARMS automated security control check identified 1 failing check out of 14 performed against the target environment. The overall pass rate is 71.4%. Failing checks: TLS/HTTPS Available.",
+  "control_summary": {
+    "total_checks": 14,
+    "passed": 10,
+    "failed": 1,
+    "warnings": 3,
+    "pass_rate_pct": 71.4
+  },
+  "scenario_attack_success_rates": {
+    "S1_web_misconfiguration": 20.0,
+    "S2_credential_misuse": 0.0,
+    "S3_data_staging": 20.0
+  },
+  "failed_controls": [
+    {
+      "check_id": "C01",
+      "name": "TLS/HTTPS Available",
+      "detail": "No HTTPS detected on port 443: [WinError 10061] No connection could be made because the target machine actively refused it",
+      "recommendation": "Deploy a TLS certificate and enforce HTTPS. Redirect all HTTP to HTTPS."
+    }
+  ],
+  "recommendations": [
+    "Deploy a TLS certificate and enforce HTTPS. Redirect all HTTP to HTTPS."
+  ]
+}

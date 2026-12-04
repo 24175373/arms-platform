@@ -1,0 +1,33 @@
+============================================================
+  ARMS - Scenario 1: Web Misconfiguration Exploitation
+  Target: http://localhost:9090
+  Time:   2026-12-04T01:36:29.452929Z
+============================================================
+
+[Phase: Reconnaissance]
+  [S1-01] Homepage fetch: SUCCESS
+         HTTP 200 - homepage returned
+
+[Phase: Discovery]
+  [S1-02] Admin panel discovery: SUCCESS
+         HTTP 200 - /admin accessible without credentials
+
+[Phase: Exploitation]
+  [S1-03] User enumeration via admin panel: SUCCESS
+         User list extracted from /admin response (length 245 bytes): admin, jsmith, mwilson, analyst
+
+[Phase: Data Access]
+  [S1-04] Data export access: SUCCESS
+         HTTP 200 - /admin/export returned data
+
+[Phase: Information Gathering]
+  [S1-05] Server version disclosure: SUCCESS
+         Server header reveals: nginx/1.31.0 - version intel usable for targeted exploits
+
+============================================================
+  SCENARIO 1 COMPLETE
+  Steps succeeded: 5/5
+  Attack success rate: 100.0%
+  Evidence saved to: outputs\baseline\scenario1_evidence.json
+============================================================
+

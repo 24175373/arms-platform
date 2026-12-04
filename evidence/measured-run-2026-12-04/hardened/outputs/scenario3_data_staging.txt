@@ -1,0 +1,32 @@
+============================================================
+  ARMS - Scenario 3: Data Staging and Transfer
+  Target: http://localhost:9090
+============================================================
+
+[Phase: Initial Access]
+  [S3-01] Authentication: BLOCKED
+         HTTP 401 - login failed
+
+[Phase: Data Reconnaissance]
+  [S3-02] Document enumeration: BLOCKED
+         HTTP 302 - redirected to login
+
+[Phase: Data Staging]
+  [S3-03] Bulk document download: BLOCKED
+         No documents downloaded - access denied
+
+[Phase: Mass Data Collection]
+  [S3-04] Mass data export via admin endpoint: BLOCKED
+         HTTP 403 - export denied, role check enforced
+
+[Phase: Exfiltration Indicator]
+  [S3-05] Rapid repeated requests (exfiltration pattern): SUCCESS
+         5/5 requests succeeded - rapid access pattern logged
+
+============================================================
+  SCENARIO 3 COMPLETE
+  Steps succeeded: 1/5
+  Attack success rate: 20.0%
+  Evidence saved to: outputs\hardened\scenario3_evidence.json
+============================================================
+

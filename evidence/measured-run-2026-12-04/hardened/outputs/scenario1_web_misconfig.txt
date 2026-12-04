@@ -1,0 +1,33 @@
+============================================================
+  ARMS - Scenario 1: Web Misconfiguration Exploitation
+  Target: http://localhost:9090
+  Time:   2026-12-04T01:40:33.373533Z
+============================================================
+
+[Phase: Reconnaissance]
+  [S1-01] Homepage fetch: SUCCESS
+         HTTP 200 - homepage returned
+
+[Phase: Discovery]
+  [S1-02] Admin panel discovery: BLOCKED
+         HTTP 403 - /admin not accessible without credentials
+
+[Phase: Exploitation]
+  [S1-03] User enumeration via admin panel: BLOCKED
+         HTTP 403 - expected user list not available
+
+[Phase: Data Access]
+  [S1-04] Data export access: BLOCKED
+         HTTP 403 - /admin/export access denied
+
+[Phase: Information Gathering]
+  [S1-05] Server version disclosure: NOT DISCLOSED
+         Server header: 'nginx' - version not exposed
+
+============================================================
+  SCENARIO 1 COMPLETE
+  Steps succeeded: 1/5
+  Attack success rate: 20.0%
+  Evidence saved to: outputs\hardened\scenario1_evidence.json
+============================================================
+

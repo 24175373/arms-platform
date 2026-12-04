@@ -1,0 +1,103 @@
+{
+  "report_type": "Detection Readiness Report",
+  "configuration": "baseline",
+  "generated": "2026-12-04T03:22:45.118403+00:00",
+  "executive_summary": "Correlation analysis of 57 ingested events produced 10 findings across 4 detection categories. 7 findings were classified HIGH severity and 3 MEDIUM severity. Step-level detection coverage is not inferred from the number of findings.",
+  "event_summary": {
+    "total_events_ingested": 57,
+    "total_findings": 10,
+    "high_severity": 7,
+    "medium_severity": 3,
+    "detection_coverage_pct": null,
+    "coverage_note": "Requires a verified mapping of each ground-truth step to observed evidence."
+  },
+  "findings_by_type": {
+    "rapid_requests": 2,
+    "admin_access": 6,
+    "auth_failures": 1,
+    "bulk_download": 1
+  },
+  "detection_gaps": [
+    "No Sysmon or Windows Security events were ingested in this run.",
+    "No application-layer rate limiting; repeated requests can be detected after the event but are not blocked.",
+    "No live alerting pipeline; findings are produced after log collection."
+  ],
+  "findings_detail": [
+    {
+      "type": "rapid_requests",
+      "detail": "5 requests to /login from 172.20.0.1 within 1.000 seconds",
+      "severity": "MEDIUM",
+      "timestamp": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "path": "/login",
+      "count": 5,
+      "window_seconds": 1.0
+    },
+    {
+      "type": "rapid_requests",
+      "detail": "5 requests to /status from 172.20.0.1 within 0.000 seconds",
+      "severity": "MEDIUM",
+      "timestamp": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "path": "/status",
+      "count": 5,
+      "window_seconds": 0.0
+    },
+    {
+      "type": "admin_access",
+      "detail": "Admin path accessed: /admin - status 200 from 172.20.0.1",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:28+00:00",
+      "src_ip": "172.20.0.1"
+    },
+    {
+      "type": "admin_access",
+      "detail": "Admin path accessed: /admin - status 200 from 172.20.0.1",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1"
+    },
+    {
+      "type": "admin_access",
+      "detail": "Admin path accessed: /admin - status 200 from 172.20.0.1",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1"
+    },
+    {
+      "type": "admin_access",
+      "detail": "Admin path accessed: /admin/export - status 200 from 172.20.0.1",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1"
+    },
+    {
+      "type": "admin_access",
+      "detail": "Admin path accessed: /admin - status 200 from 172.20.0.1",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1"
+    },
+    {
+      "type": "admin_access",
+      "detail": "Admin path accessed: /admin/export - status 200 from 172.20.0.1",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1"
+    },
+    {
+      "type": "auth_failures",
+      "detail": "2 failed login attempt(s) detected",
+      "severity": "MEDIUM",
+      "count": 2
+    },
+    {
+      "type": "bulk_download",
+      "detail": "3 distinct documents downloaded by 172.20.0.1 within ten seconds",
+      "severity": "HIGH",
+      "timestamp": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "document_count": 3
+    }
+  ]
+}

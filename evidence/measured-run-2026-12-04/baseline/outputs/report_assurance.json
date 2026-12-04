@@ -1,0 +1,86 @@
+{
+  "report_type": "Security Assurance Report",
+  "configuration": "baseline",
+  "generated": "2026-12-04T03:22:45.112529+00:00",
+  "target": "http://localhost:9090",
+  "executive_summary": "The ARMS automated security control check identified 9 failing checks out of 14 performed against the target environment. The overall pass rate is 21.4%. Failing checks: TLS/HTTPS Available, Header: X-Frame-Options, Header: X-Content-Type-Options, Header: X-XSS-Protection, Header: Strict-Transport-Security, Header: Content-Security-Policy, Header: Referrer-Policy, Server Version Disclosure, Admin Panel Authentication.",
+  "control_summary": {
+    "total_checks": 14,
+    "passed": 3,
+    "failed": 9,
+    "warnings": 2,
+    "pass_rate_pct": 21.4
+  },
+  "scenario_attack_success_rates": {
+    "S1_web_misconfiguration": 100.0,
+    "S2_credential_misuse": 100.0,
+    "S3_data_staging": 100.0
+  },
+  "failed_controls": [
+    {
+      "check_id": "C01",
+      "name": "TLS/HTTPS Available",
+      "detail": "No HTTPS detected on port 443: [WinError 10061] No connection could be made because the target machine actively refused it",
+      "recommendation": "Deploy a TLS certificate and enforce HTTPS. Redirect all HTTP to HTTPS."
+    },
+    {
+      "check_id": "C03a",
+      "name": "Header: X-Frame-Options",
+      "detail": "Header absent",
+      "recommendation": "Add: X-Frame-Options: DENY"
+    },
+    {
+      "check_id": "C03b",
+      "name": "Header: X-Content-Type-Options",
+      "detail": "Header absent",
+      "recommendation": "Add: X-Content-Type-Options: nosniff"
+    },
+    {
+      "check_id": "C03c",
+      "name": "Header: X-XSS-Protection",
+      "detail": "Header absent",
+      "recommendation": "Add: X-XSS-Protection: 1; mode=block"
+    },
+    {
+      "check_id": "C03d",
+      "name": "Header: Strict-Transport-Security",
+      "detail": "Header absent",
+      "recommendation": "Add HSTS header once HTTPS is enabled"
+    },
+    {
+      "check_id": "C03e",
+      "name": "Header: Content-Security-Policy",
+      "detail": "Header absent",
+      "recommendation": "Add a restrictive CSP header"
+    },
+    {
+      "check_id": "C03f",
+      "name": "Header: Referrer-Policy",
+      "detail": "Header absent",
+      "recommendation": "Add: Referrer-Policy: strict-origin-when-cross-origin"
+    },
+    {
+      "check_id": "C04",
+      "name": "Server Version Disclosure",
+      "detail": "Server header reveals version: nginx/1.31.0",
+      "recommendation": "Set 'server_tokens off' in nginx.conf to suppress version disclosure."
+    },
+    {
+      "check_id": "C05",
+      "name": "Admin Panel Authentication",
+      "detail": "/admin returned HTTP 200 with no authentication (body length: 245 bytes)",
+      "recommendation": "Require authentication for /admin. Return 401/403 or redirect to login."
+    }
+  ],
+  "recommendations": [
+    "Deploy a TLS certificate and enforce HTTPS. Redirect all HTTP to HTTPS.",
+    "Add: X-Frame-Options: DENY",
+    "Add: X-Content-Type-Options: nosniff",
+    "Add: X-XSS-Protection: 1; mode=block",
+    "Add HSTS header once HTTPS is enabled",
+    "Add a restrictive CSP header",
+    "Add: Referrer-Policy: strict-origin-when-cross-origin",
+    "Set 'server_tokens off' in nginx.conf to suppress version disclosure.",
+    "Require authentication for /admin. Return 401/403 or redirect to login."
+  ]
+}

@@ -1,0 +1,23 @@
+============================================================
+  ARMS - Log Ingestion and Normalisation
+  Time: 2026-12-04T03:37:04.162030+00:00
+============================================================
+
+[1] Parsing nginx access log...
+   Parsed 30 nginx access events
+
+[2] Parsing Flask app log...
+   Parsed 30 Flask app events
+
+[*] No endpoint EVTX supplied for this pass; processing web logs only
+
+   Events saved to outputs\benign\normalised_events.json
+
+============================================================
+  SUMMARY: 60 total events ingested
+    nginx_access: 30
+    flask_app: 30
+    sysmon: 0
+    security_log: 0
+============================================================
+

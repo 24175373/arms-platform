@@ -1,8 +1,4 @@
-"""Generate a new, repeatable five-minute benign web-traffic control run.
-
-This script was added after the original dissertation evaluation. Its output
-does not substantiate the earlier reported false-positive result by itself.
-"""
+"""Generate a repeatable five-minute benign web-traffic control run."""
 
 import argparse
 import datetime
@@ -43,7 +39,7 @@ def run(base_url, duration_seconds, interval_seconds, output_file):
             time.sleep(min(interval_seconds, remaining))
 
     result = {
-        "run_type": "new_benign_control",
+        "run_type": "benign_control",
         "started_utc": records[0]["timestamp"] if records else utc_now(),
         "finished_utc": utc_now(),
         "duration_seconds": duration_seconds,
@@ -52,6 +48,11 @@ def run(base_url, duration_seconds, interval_seconds, output_file):
         "requests": records,
     }
     output_file.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    failures = sum("error" in record for record in records)
+    if failures:
+        raise RuntimeError(
+            f"{failures} of {len(records)} benign requests failed; inspect {output_file}"
+        )
     print(f"Recorded {len(records)} benign requests in {output_file}")
     return result
 

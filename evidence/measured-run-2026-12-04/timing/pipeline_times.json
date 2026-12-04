@@ -1,0 +1,57 @@
+[
+  {
+    "trial": 1,
+    "stage_seconds": [
+      0.782,
+      0.333,
+      0.737
+    ],
+    "total_seconds": 1.852,
+    "events": 60,
+    "findings": 9
+  },
+  {
+    "trial": 2,
+    "stage_seconds": [
+      0.86,
+      0.491,
+      0.658
+    ],
+    "total_seconds": 2.008,
+    "events": 60,
+    "findings": 9
+  },
+  {
+    "trial": 3,
+    "stage_seconds": [
+      0.762,
+      0.43,
+      0.534
+    ],
+    "total_seconds": 1.726,
+    "events": 60,
+    "findings": 9
+  },
+  {
+    "trial": 4,
+    "stage_seconds": [
+      1.134,
+      0.713,
+      0.951
+    ],
+    "total_seconds": 2.798,
+    "events": 60,
+    "findings": 9
+  },
+  {
+    "trial": 5,
+    "stage_seconds": [
+      1.461,
+      0.803,
+      0.802
+    ],
+    "total_seconds": 3.066,
+    "events": 60,
+    "findings": 9
+  }
+]

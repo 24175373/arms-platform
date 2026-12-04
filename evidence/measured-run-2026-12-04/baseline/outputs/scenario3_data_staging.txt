@@ -1,0 +1,32 @@
+============================================================
+  ARMS - Scenario 3: Data Staging and Transfer
+  Target: http://localhost:9090
+============================================================
+
+[Phase: Initial Access]
+  [S3-01] Authentication: SUCCESS
+         HTTP 302 - logged in as admin
+
+[Phase: Data Reconnaissance]
+  [S3-02] Document enumeration: SUCCESS
+         HTTP 200 - found 5 downloadable documents
+
+[Phase: Data Staging]
+  [S3-03] Bulk document download: SUCCESS
+         Downloaded 3 documents: IDs [1, 2, 3]
+
+[Phase: Mass Data Collection]
+  [S3-04] Mass data export via admin endpoint: SUCCESS
+         HTTP 200 - exported 4 users and 5 documents
+
+[Phase: Exfiltration Indicator]
+  [S3-05] Rapid repeated requests (exfiltration pattern): SUCCESS
+         5/5 requests succeeded - rapid access pattern logged
+
+============================================================
+  SCENARIO 3 COMPLETE
+  Steps succeeded: 5/5
+  Attack success rate: 100.0%
+  Evidence saved to: outputs\baseline\scenario3_evidence.json
+============================================================
+

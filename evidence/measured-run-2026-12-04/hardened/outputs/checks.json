@@ -1,0 +1,124 @@
+{
+  "tool": "ARMS Checks Module",
+  "configuration": "hardened",
+  "target": "http://localhost:9090",
+  "run_timestamp": "2026-12-04T01:40:31.006773Z",
+  "total_checks": 14,
+  "passed": 10,
+  "failed": 1,
+  "warnings": 3,
+  "results": [
+    {
+      "check_id": "C01",
+      "name": "TLS/HTTPS Available",
+      "status": "FAIL",
+      "detail": "No HTTPS detected on port 443: [WinError 10061] No connection could be made because the target machine actively refused it",
+      "recommendation": "Deploy a TLS certificate and enforce HTTPS. Redirect all HTTP to HTTPS.",
+      "timestamp": "2026-12-04T01:40:26.139261Z"
+    },
+    {
+      "check_id": "C02c-80",
+      "name": "Port 80 status",
+      "status": "WARN",
+      "detail": "Port 80 (HTTP (should redirect to HTTPS)) is closed",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:27.145473Z"
+    },
+    {
+      "check_id": "C02c-443",
+      "name": "Port 443 status",
+      "status": "WARN",
+      "detail": "Port 443 (HTTPS) is closed",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:28.155629Z"
+    },
+    {
+      "check_id": "C02b-3306",
+      "name": "Port 3306 not exposed",
+      "status": "PASS",
+      "detail": "Port 3306 (MySQL (should NOT be exposed)) is closed - good",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:29.156752Z"
+    },
+    {
+      "check_id": "C02b-5000",
+      "name": "Port 5000 not exposed",
+      "status": "PASS",
+      "detail": "Port 5000 (Flask direct (should NOT be exposed)) is closed - good",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.158834Z"
+    },
+    {
+      "check_id": "C02a",
+      "name": "Port 9090 open",
+      "status": "PASS",
+      "detail": "Port 9090 (Reverse proxy entry point (expected open)) is open",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.163782Z"
+    },
+    {
+      "check_id": "C03a",
+      "name": "Header: X-Frame-Options",
+      "status": "PASS",
+      "detail": "Present: DENY",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.810264Z"
+    },
+    {
+      "check_id": "C03b",
+      "name": "Header: X-Content-Type-Options",
+      "status": "PASS",
+      "detail": "Present: nosniff",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.810264Z"
+    },
+    {
+      "check_id": "C03c",
+      "name": "Header: X-XSS-Protection",
+      "status": "PASS",
+      "detail": "Present: 1; mode=block",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.810264Z"
+    },
+    {
+      "check_id": "C03d",
+      "name": "Header: Strict-Transport-Security",
+      "status": "PASS",
+      "detail": "Present: max-age=31536000; includeSubDomains",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.810264Z"
+    },
+    {
+      "check_id": "C03e",
+      "name": "Header: Content-Security-Policy",
+      "status": "PASS",
+      "detail": "Present: default-src 'self'",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.810264Z"
+    },
+    {
+      "check_id": "C03f",
+      "name": "Header: Referrer-Policy",
+      "status": "PASS",
+      "detail": "Present: strict-origin-when-cross-origin",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.810264Z"
+    },
+    {
+      "check_id": "C04",
+      "name": "Server Version Disclosure",
+      "status": "WARN",
+      "detail": "Server header present but no version: nginx",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:30.867826Z"
+    },
+    {
+      "check_id": "C05",
+      "name": "Admin Panel Authentication",
+      "status": "PASS",
+      "detail": "/admin rejected unauthenticated access (HTTP 403)",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:40:31.006773Z"
+    }
+  ]
+}

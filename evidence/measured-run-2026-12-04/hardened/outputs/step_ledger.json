@@ -1,0 +1,200 @@
+[
+  {
+    "scenario": "S1",
+    "step": 1,
+    "action": "Homepage fetch",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      4
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 2,
+    "action": "Admin panel discovery",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      5
+    ],
+    "http_statuses": [
+      403
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 3,
+    "action": "User enumeration via admin panel",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      6
+    ],
+    "http_statuses": [
+      403
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 4,
+    "action": "Data export access",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      7
+    ],
+    "http_statuses": [
+      403
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 5,
+    "action": "Server version disclosure",
+    "result": "NOT DISCLOSED",
+    "request_log_lines": [
+      8
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 1,
+    "action": "Credential stuffing",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "http_statuses": [
+      401,
+      401,
+      401,
+      401
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 2,
+    "action": "Login with valid credentials",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      13
+    ],
+    "http_statuses": [
+      401
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 3,
+    "action": "Dashboard access via stolen session",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      14
+    ],
+    "http_statuses": [
+      302
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 4,
+    "action": "Document listing via stolen session",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      15
+    ],
+    "http_statuses": [
+      302
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 5,
+    "action": "Admin panel via session",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      16
+    ],
+    "http_statuses": [
+      403
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 1,
+    "action": "Authentication",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      17
+    ],
+    "http_statuses": [
+      401
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 2,
+    "action": "Document enumeration",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      18
+    ],
+    "http_statuses": [
+      302
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 3,
+    "action": "Bulk document download",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      19,
+      20,
+      21
+    ],
+    "http_statuses": [
+      302,
+      302,
+      302
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 4,
+    "action": "Mass data export via admin endpoint",
+    "result": "BLOCKED",
+    "request_log_lines": [
+      22
+    ],
+    "http_statuses": [
+      403
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 5,
+    "action": "Rapid repeated requests (exfiltration pattern)",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  }
+]

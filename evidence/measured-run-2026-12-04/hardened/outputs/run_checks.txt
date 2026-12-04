@@ -1,0 +1,36 @@
+============================================================
+  ARMS - Security Control Checks
+  Target: http://localhost:9090
+  Time:   2026-12-04T01:40:23.971147Z
+============================================================
+
+[1] TLS / HTTPS Check
+  [X] TLS/HTTPS Available: FAIL - No HTTPS detected on port 443: [WinError 10061] No connection could be made because the target machine actively refused it
+
+[2] Open Ports Check
+  [!] Port 80 status: WARN - Port 80 (HTTP (should redirect to HTTPS)) is closed
+  [!] Port 443 status: WARN - Port 443 (HTTPS) is closed
+  [OK] Port 3306 not exposed: PASS - Port 3306 (MySQL (should NOT be exposed)) is closed - good
+  [OK] Port 5000 not exposed: PASS - Port 5000 (Flask direct (should NOT be exposed)) is closed - good
+  [OK] Port 9090 open: PASS - Port 9090 (Reverse proxy entry point (expected open)) is open
+
+[3] HTTP Security Headers Check
+  [OK] Header: X-Frame-Options: PASS - Present: DENY
+  [OK] Header: X-Content-Type-Options: PASS - Present: nosniff
+  [OK] Header: X-XSS-Protection: PASS - Present: 1; mode=block
+  [OK] Header: Strict-Transport-Security: PASS - Present: max-age=31536000; includeSubDomains
+  [OK] Header: Content-Security-Policy: PASS - Present: default-src 'self'
+  [OK] Header: Referrer-Policy: PASS - Present: strict-origin-when-cross-origin
+
+[4] Server Version Disclosure Check
+  [!] Server Version Disclosure: WARN - Server header present but no version: nginx
+
+[5] Unauthenticated Admin Exposure Check
+  [OK] Admin Panel Authentication: PASS - /admin rejected unauthenticated access (HTTP 403)
+
+  Results saved to outputs\hardened\checks.json
+
+============================================================
+  SUMMARY: 10 passed | 1 failed | 3 warnings
+============================================================
+

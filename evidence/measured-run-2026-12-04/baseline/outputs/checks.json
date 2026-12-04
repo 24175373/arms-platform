@@ -1,0 +1,124 @@
+{
+  "tool": "ARMS Checks Module",
+  "configuration": "baseline",
+  "target": "http://localhost:9090",
+  "run_timestamp": "2026-12-04T01:36:28.962271Z",
+  "total_checks": 14,
+  "passed": 3,
+  "failed": 9,
+  "warnings": 2,
+  "results": [
+    {
+      "check_id": "C01",
+      "name": "TLS/HTTPS Available",
+      "status": "FAIL",
+      "detail": "No HTTPS detected on port 443: [WinError 10061] No connection could be made because the target machine actively refused it",
+      "recommendation": "Deploy a TLS certificate and enforce HTTPS. Redirect all HTTP to HTTPS.",
+      "timestamp": "2026-12-04T01:36:24.783545Z"
+    },
+    {
+      "check_id": "C02c-80",
+      "name": "Port 80 status",
+      "status": "WARN",
+      "detail": "Port 80 (HTTP (should redirect to HTTPS)) is closed",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:36:25.797654Z"
+    },
+    {
+      "check_id": "C02c-443",
+      "name": "Port 443 status",
+      "status": "WARN",
+      "detail": "Port 443 (HTTPS) is closed",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:36:26.798854Z"
+    },
+    {
+      "check_id": "C02b-3306",
+      "name": "Port 3306 not exposed",
+      "status": "PASS",
+      "detail": "Port 3306 (MySQL (should NOT be exposed)) is closed - good",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:36:27.811600Z"
+    },
+    {
+      "check_id": "C02b-5000",
+      "name": "Port 5000 not exposed",
+      "status": "PASS",
+      "detail": "Port 5000 (Flask direct (should NOT be exposed)) is closed - good",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:36:28.817567Z"
+    },
+    {
+      "check_id": "C02a",
+      "name": "Port 9090 open",
+      "status": "PASS",
+      "detail": "Port 9090 (Reverse proxy entry point (expected open)) is open",
+      "recommendation": "",
+      "timestamp": "2026-12-04T01:36:28.821025Z"
+    },
+    {
+      "check_id": "C03a",
+      "name": "Header: X-Frame-Options",
+      "status": "FAIL",
+      "detail": "Header absent",
+      "recommendation": "Add: X-Frame-Options: DENY",
+      "timestamp": "2026-12-04T01:36:28.863072Z"
+    },
+    {
+      "check_id": "C03b",
+      "name": "Header: X-Content-Type-Options",
+      "status": "FAIL",
+      "detail": "Header absent",
+      "recommendation": "Add: X-Content-Type-Options: nosniff",
+      "timestamp": "2026-12-04T01:36:28.863072Z"
+    },
+    {
+      "check_id": "C03c",
+      "name": "Header: X-XSS-Protection",
+      "status": "FAIL",
+      "detail": "Header absent",
+      "recommendation": "Add: X-XSS-Protection: 1; mode=block",
+      "timestamp": "2026-12-04T01:36:28.863072Z"
+    },
+    {
+      "check_id": "C03d",
+      "name": "Header: Strict-Transport-Security",
+      "status": "FAIL",
+      "detail": "Header absent",
+      "recommendation": "Add HSTS header once HTTPS is enabled",
+      "timestamp": "2026-12-04T01:36:28.863072Z"
+    },
+    {
+      "check_id": "C03e",
+      "name": "Header: Content-Security-Policy",
+      "status": "FAIL",
+      "detail": "Header absent",
+      "recommendation": "Add a restrictive CSP header",
+      "timestamp": "2026-12-04T01:36:28.863072Z"
+    },
+    {
+      "check_id": "C03f",
+      "name": "Header: Referrer-Policy",
+      "status": "FAIL",
+      "detail": "Header absent",
+      "recommendation": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+      "timestamp": "2026-12-04T01:36:28.863072Z"
+    },
+    {
+      "check_id": "C04",
+      "name": "Server Version Disclosure",
+      "status": "FAIL",
+      "detail": "Server header reveals version: nginx/1.31.0",
+      "recommendation": "Set 'server_tokens off' in nginx.conf to suppress version disclosure.",
+      "timestamp": "2026-12-04T01:36:28.877682Z"
+    },
+    {
+      "check_id": "C05",
+      "name": "Admin Panel Authentication",
+      "status": "FAIL",
+      "detail": "/admin returned HTTP 200 with no authentication (body length: 245 bytes)",
+      "recommendation": "Require authentication for /admin. Return 401/403 or redirect to login.",
+      "timestamp": "2026-12-04T01:36:28.962271Z"
+    }
+  ]
+}

@@ -5,6 +5,10 @@ Docker web application with Python control checks, scenario scripts, log
 ingestion, correlation and evidence reports. A Windows VM can supply Sysmon and
 Security EVTX logs.
 
+The [measured laboratory evidence](evidence/measured-run-2026-12-04/README.md)
+includes separate baseline, hardened and benign web logs, the JSON outputs,
+step-to-log mappings, input hashes and five processing-time trials.
+
 The default Compose file runs the hardened web configuration. Use
 `docker-compose.baseline.yml` with it to run the baseline configuration. The
 two profiles let you repeat the comparison from a clean clone.

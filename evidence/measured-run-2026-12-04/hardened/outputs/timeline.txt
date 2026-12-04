@@ -1,0 +1,21 @@
+============================================================
+  ARMS - Event Correlation and Timeline Builder
+  Time: 2026-12-04T01:41:23.968158+00:00
+============================================================
+
+  Loaded 60 events from outputs\hardened\normalised_events.json
+
+[1] Building unified timeline...
+  Timeline built: 60 events in chronological order
+
+[2] Running correlation detections...
+  [!] rapid_requests: 2 finding(s)
+  [!] admin_access: 6 finding(s)
+  [!] auth_failures: 1 finding(s)
+  [OK] bulk_download: no anomalies
+
+============================================================
+  SUMMARY: 60 events | 9 findings
+  Output saved to outputs\hardened\timeline.json
+============================================================
+

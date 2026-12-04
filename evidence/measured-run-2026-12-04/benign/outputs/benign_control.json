@@ -1,0 +1,160 @@
+{
+  "run_type": "benign_control",
+  "started_utc": "2026-12-04T03:31:24.545213+00:00",
+  "finished_utc": "2026-12-04T03:36:24.536713+00:00",
+  "duration_seconds": 300.0,
+  "interval_seconds": 10.0,
+  "request_count": 30,
+  "requests": [
+    {
+      "timestamp": "2026-12-04T03:31:24.545213+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:31:34.591593+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:31:44.610567+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:31:54.635527+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:32:04.664177+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:32:14.698240+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:32:24.736568+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:32:34.898147+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:32:44.959057+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:32:55.033394+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:33:05.278405+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:33:15.329150+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:33:25.343823+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:33:35.394513+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:33:45.511458+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:33:55.538623+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:34:05.559890+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:34:15.580872+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:34:25.622897+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:34:35.653626+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:34:45.669152+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:34:55.800998+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:35:05.824104+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:35:15.839993+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:35:25.863442+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:35:35.879197+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:35:45.896524+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:35:55.914800+00:00",
+      "path": "/status",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:36:05.946861+00:00",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "timestamp": "2026-12-04T03:36:16.037855+00:00",
+      "path": "/status",
+      "status_code": 200
+    }
+  ]
+}

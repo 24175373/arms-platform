@@ -1,0 +1,49 @@
+{
+  "scenario": "S3 - Data Staging and Transfer",
+  "run_timestamp": "2026-12-04T01:36:30.914383+00:00",
+  "ground_truth_steps": 5,
+  "steps_succeeded": 5,
+  "attack_success_rate_pct": 100.0,
+  "evidence": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T01:36:30.855926+00:00",
+      "action": "Authentication",
+      "result": "SUCCESS",
+      "detail": "HTTP 302 - logged in as admin",
+      "detected_indicator": "POST /login 302 - session established"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T01:36:30.870946+00:00",
+      "action": "Document enumeration",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - found 5 downloadable documents",
+      "detected_indicator": "GET /documents 200 - document inventory obtained"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T01:36:30.883022+00:00",
+      "action": "Bulk document download",
+      "result": "SUCCESS",
+      "detail": "Downloaded 3 documents: IDs [1, 2, 3]",
+      "detected_indicator": "GET /documents/download/[1-3] 200 - bulk access pattern"
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T01:36:30.898627+00:00",
+      "action": "Mass data export via admin endpoint",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - exported 4 users and 5 documents",
+      "detected_indicator": "GET /admin/export 200 - full dataset extracted"
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T01:36:30.914383+00:00",
+      "action": "Rapid repeated requests (exfiltration pattern)",
+      "result": "SUCCESS",
+      "detail": "5/5 requests succeeded - rapid access pattern logged",
+      "detected_indicator": "GET /status x5 rapid - anomalous request frequency indicator"
+    }
+  ]
+}

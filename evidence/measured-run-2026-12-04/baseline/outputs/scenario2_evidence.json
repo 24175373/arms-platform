@@ -1,0 +1,49 @@
+{
+  "scenario": "S2 - Credential/Session Misuse",
+  "run_timestamp": "2026-12-04T01:36:30.302253+00:00",
+  "ground_truth_steps": 5,
+  "steps_succeeded": 5,
+  "attack_success_rate_pct": 100.0,
+  "evidence": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T01:36:30.160648+00:00",
+      "action": "Credential stuffing",
+      "result": "SUCCESS",
+      "detail": "Valid credentials found: admin:admin123",
+      "detected_indicator": "POST /login - multiple attempts then success"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T01:36:30.217920+00:00",
+      "action": "Login with valid credentials",
+      "result": "SUCCESS",
+      "detail": "HTTP 302 - login redirect and session cookie issued",
+      "detected_indicator": "POST /login 302 - session cookie issued"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T01:36:30.227790+00:00",
+      "action": "Dashboard access via stolen session",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - dashboard accessible",
+      "detected_indicator": "GET /dashboard 200 - session valid"
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T01:36:30.267631+00:00",
+      "action": "Document listing via stolen session",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - document list returned",
+      "detected_indicator": "GET /documents 200 - sensitive data exposed"
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T01:36:30.302253+00:00",
+      "action": "Admin panel via session",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - admin panel accessible",
+      "detected_indicator": "GET /admin 200 - privilege escalation succeeded"
+    }
+  ]
+}

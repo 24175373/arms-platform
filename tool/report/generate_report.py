@@ -154,7 +154,7 @@ def generate_evidence_pack(s1, s2, s3, checks, timeline):
     print("\n[3] Generating Incident Evidence Pack...")
 
     evidence_files = {
-        "baseline_checks": CHECKS_FILE,
+        "control_checks": CHECKS_FILE,
         "normalised_events": OUTPUTS_DIR / "normalised_events.json",
         "timeline": TIMELINE_FILE,
         "scenario1_evidence": S1_FILE,

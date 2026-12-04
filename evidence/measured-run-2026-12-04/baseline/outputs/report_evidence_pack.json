@@ -1,0 +1,58 @@
+{
+  "report_type": "Incident Evidence Pack",
+  "configuration": "baseline",
+  "generated": "2026-12-04T03:22:45.212205+00:00",
+  "file_presence_pct": 100.0,
+  "artifacts_expected": 6,
+  "artifacts_present": 6,
+  "integrity_manifest": {
+    "control_checks": {
+      "path": "outputs\\baseline\\checks.json",
+      "sha256": "b952c09e54b97dbc06dc0b34e30df105b22f4e9e11dfb82306586cf18190a7f8",
+      "exists": true
+    },
+    "normalised_events": {
+      "path": "outputs\\baseline\\normalised_events.json",
+      "sha256": "a1dae89692009aca695ba381e4cc24cb264ee14fb6259708ca374b53813c1714",
+      "exists": true
+    },
+    "timeline": {
+      "path": "outputs\\baseline\\timeline.json",
+      "sha256": "609a95dcab461d8c7cd7f3c8377b30543d836ca6199d6be8924e57b3a376daf7",
+      "exists": true
+    },
+    "scenario1_evidence": {
+      "path": "outputs\\baseline\\scenario1_evidence.json",
+      "sha256": "1bee7563be52c7125bf4e62e34d6c1c1dab3aa4215aa1b9b4bed28481b462210",
+      "exists": true
+    },
+    "scenario2_evidence": {
+      "path": "outputs\\baseline\\scenario2_evidence.json",
+      "sha256": "f356c55a679bc0aa953ecd09c431678b3aa0f91eabc278c0a9b9e623d4d1ad33",
+      "exists": true
+    },
+    "scenario3_evidence": {
+      "path": "outputs\\baseline\\scenario3_evidence.json",
+      "sha256": "b35d70c70a119bd241c4ba0dfb0297b80a24aecd276450093967ca90ac31b272",
+      "exists": true
+    }
+  },
+  "scenario_summaries": {
+    "S1_web_misconfiguration": {
+      "attack_success_rate_pct": 100.0,
+      "steps": 5,
+      "evidence_file": "outputs\\baseline\\scenario1_evidence.json"
+    },
+    "S2_credential_misuse": {
+      "attack_success_rate_pct": 100.0,
+      "steps": 5,
+      "evidence_file": "outputs\\baseline\\scenario2_evidence.json"
+    },
+    "S3_data_staging": {
+      "attack_success_rate_pct": 100.0,
+      "steps": 5,
+      "evidence_file": "outputs\\baseline\\scenario3_evidence.json"
+    }
+  },
+  "collection_notes": "Evidence files were generated in an isolated laboratory. The manifest hashes the input files at report generation time. No endpoint events were ingested in this run."
+}

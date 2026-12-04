@@ -1,0 +1,610 @@
+{
+  "tool": "ARMS Ingest Module",
+  "run_timestamp": "2026-12-04T01:38:14.392480+00:00",
+  "total_events": 57,
+  "sources": {
+    "nginx_access": 26,
+    "flask_app": 31,
+    "sysmon": 0,
+    "security_log": 0
+  },
+  "log_hashes": {
+    "nginx_access_log": "a84396fda252210c6ceabffbdb03ed8aaea27487ebaaaaf2ea232751360de7bf",
+    "app_log": "c6ddfe7a4d1b4d8cf7563731d2ee442aa9111dda30e40041261f40d616fede2a",
+    "sysmon_evtx": "unavailable",
+    "security_evtx": "unavailable"
+  },
+  "events": [
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:28 +0000",
+      "timestamp_utc": "2026-12-04T01:36:28+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "response_size": 248,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:28 +0000] \"GET / HTTP/1.1\" 200 248 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:28 +0000",
+      "timestamp_utc": "2026-12-04T01:36:28+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "response_size": 248,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:28 +0000] \"GET / HTTP/1.1\" 200 248 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:28 +0000",
+      "timestamp_utc": "2026-12-04T01:36:28+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/admin",
+      "status_code": 200,
+      "response_size": 245,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:28 +0000] \"GET /admin HTTP/1.1\" 200 245 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:29 +0000",
+      "timestamp_utc": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "response_size": 248,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:29 +0000] \"GET / HTTP/1.1\" 200 248 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:29 +0000",
+      "timestamp_utc": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/admin",
+      "status_code": 200,
+      "response_size": 245,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:29 +0000] \"GET /admin HTTP/1.1\" 200 245 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:29 +0000",
+      "timestamp_utc": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/admin",
+      "status_code": 200,
+      "response_size": 245,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:29 +0000] \"GET /admin HTTP/1.1\" 200 245 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:29 +0000",
+      "timestamp_utc": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/admin/export",
+      "status_code": 200,
+      "response_size": 789,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:29 +0000] \"GET /admin/export HTTP/1.1\" 200 789 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:29 +0000",
+      "timestamp_utc": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "response_size": 248,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:29 +0000] \"GET / HTTP/1.1\" 200 248 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:29 +0000",
+      "timestamp_utc": "2026-12-04T01:36:29+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "POST",
+      "path": "/login",
+      "status_code": 401,
+      "response_size": 19,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:29 +0000] \"POST /login HTTP/1.1\" 401 19 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "POST",
+      "path": "/login",
+      "status_code": 401,
+      "response_size": 19,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"POST /login HTTP/1.1\" 401 19 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "POST",
+      "path": "/login",
+      "status_code": 302,
+      "response_size": 207,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"POST /login HTTP/1.1\" 302 207 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "POST",
+      "path": "/login",
+      "status_code": 302,
+      "response_size": 207,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"POST /login HTTP/1.1\" 302 207 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/dashboard",
+      "status_code": 200,
+      "response_size": 213,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /dashboard HTTP/1.1\" 200 213 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/documents",
+      "status_code": 200,
+      "response_size": 552,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /documents HTTP/1.1\" 200 552 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/admin",
+      "status_code": 200,
+      "response_size": 245,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /admin HTTP/1.1\" 200 245 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "POST",
+      "path": "/login",
+      "status_code": 302,
+      "response_size": 207,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"POST /login HTTP/1.1\" 302 207 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/documents",
+      "status_code": 200,
+      "response_size": 552,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /documents HTTP/1.1\" 200 552 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/documents/download/1",
+      "status_code": 200,
+      "response_size": 50,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /documents/download/1 HTTP/1.1\" 200 50 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/documents/download/2",
+      "status_code": 200,
+      "response_size": 50,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /documents/download/2 HTTP/1.1\" 200 50 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/documents/download/3",
+      "status_code": 200,
+      "response_size": 50,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /documents/download/3 HTTP/1.1\" 200 50 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/admin/export",
+      "status_code": 200,
+      "response_size": 789,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /admin/export HTTP/1.1\" 200 789 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/status",
+      "status_code": 200,
+      "response_size": 62,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /status HTTP/1.1\" 200 62 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/status",
+      "status_code": 200,
+      "response_size": 62,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /status HTTP/1.1\" 200 62 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/status",
+      "status_code": 200,
+      "response_size": 62,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /status HTTP/1.1\" 200 62 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/status",
+      "status_code": 200,
+      "response_size": 62,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /status HTTP/1.1\" 200 62 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "nginx_access",
+      "timestamp_raw": "04/Dec/2026:01:36:30 +0000",
+      "timestamp_utc": "2026-12-04T01:36:30+00:00",
+      "src_ip": "172.20.0.1",
+      "method": "GET",
+      "path": "/status",
+      "status_code": 200,
+      "response_size": 62,
+      "user_agent": "python-requests/2.34.2",
+      "raw": "172.20.0.1 - - [04/Dec/2026:01:36:30 +0000] \"GET /status HTTP/1.1\" 200 62 \"-\" \"python-requests/2.34.2\""
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:28,856",
+      "timestamp_utc": "2026-12-04T01:36:28.856000+00:00",
+      "level": "INFO",
+      "message": "Homepage accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:28,856|INFO|Homepage accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:28,874",
+      "timestamp_utc": "2026-12-04T01:36:28.874000+00:00",
+      "level": "INFO",
+      "message": "Homepage accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:28,874|INFO|Homepage accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:28,890",
+      "timestamp_utc": "2026-12-04T01:36:28.890000+00:00",
+      "level": "WARNING",
+      "message": "Admin panel accessed",
+      "src_ip": "user=NONE",
+      "raw": "2026-12-04 01:36:28,890|WARNING|Admin panel accessed|user=NONE|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,471",
+      "timestamp_utc": "2026-12-04T01:36:29.471000+00:00",
+      "level": "INFO",
+      "message": "Homepage accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:29,471|INFO|Homepage accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,497",
+      "timestamp_utc": "2026-12-04T01:36:29.497000+00:00",
+      "level": "WARNING",
+      "message": "Admin panel accessed",
+      "src_ip": "user=NONE",
+      "raw": "2026-12-04 01:36:29,497|WARNING|Admin panel accessed|user=NONE|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,517",
+      "timestamp_utc": "2026-12-04T01:36:29.517000+00:00",
+      "level": "WARNING",
+      "message": "Admin panel accessed",
+      "src_ip": "user=NONE",
+      "raw": "2026-12-04 01:36:29,517|WARNING|Admin panel accessed|user=NONE|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,535",
+      "timestamp_utc": "2026-12-04T01:36:29.535000+00:00",
+      "level": "WARNING",
+      "message": "Admin data export",
+      "src_ip": "user=NONE",
+      "raw": "2026-12-04 01:36:29,535|WARNING|Admin data export|user=NONE|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,570",
+      "timestamp_utc": "2026-12-04T01:36:29.570000+00:00",
+      "level": "INFO",
+      "message": "Homepage accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:29,570|INFO|Homepage accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,979",
+      "timestamp_utc": "2026-12-04T01:36:29.979000+00:00",
+      "level": "INFO",
+      "message": "Login attempt",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:29,979|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:29,996",
+      "timestamp_utc": "2026-12-04T01:36:29.996000+00:00",
+      "level": "WARNING",
+      "message": "Login failed",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:29,996|WARNING|Login failed|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,043",
+      "timestamp_utc": "2026-12-04T01:36:30.043000+00:00",
+      "level": "INFO",
+      "message": "Login attempt",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,043|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,073",
+      "timestamp_utc": "2026-12-04T01:36:30.073000+00:00",
+      "level": "WARNING",
+      "message": "Login failed",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,073|WARNING|Login failed|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,120",
+      "timestamp_utc": "2026-12-04T01:36:30.120000+00:00",
+      "level": "INFO",
+      "message": "Login attempt",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,120|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,156",
+      "timestamp_utc": "2026-12-04T01:36:30.156000+00:00",
+      "level": "INFO",
+      "message": "Login successful",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,156|INFO|Login successful|user=admin|role=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,174",
+      "timestamp_utc": "2026-12-04T01:36:30.174000+00:00",
+      "level": "INFO",
+      "message": "Login attempt",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,174|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,213",
+      "timestamp_utc": "2026-12-04T01:36:30.213000+00:00",
+      "level": "INFO",
+      "message": "Login successful",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,213|INFO|Login successful|user=admin|role=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,225",
+      "timestamp_utc": "2026-12-04T01:36:30.225000+00:00",
+      "level": "INFO",
+      "message": "Dashboard accessed",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,225|INFO|Dashboard accessed|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,233",
+      "timestamp_utc": "2026-12-04T01:36:30.233000+00:00",
+      "level": "INFO",
+      "message": "Documents page accessed",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,233|INFO|Documents page accessed|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,275",
+      "timestamp_utc": "2026-12-04T01:36:30.275000+00:00",
+      "level": "WARNING",
+      "message": "Admin panel accessed",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,275|WARNING|Admin panel accessed|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,845",
+      "timestamp_utc": "2026-12-04T01:36:30.845000+00:00",
+      "level": "INFO",
+      "message": "Login attempt",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,845|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,857",
+      "timestamp_utc": "2026-12-04T01:36:30.857000+00:00",
+      "level": "INFO",
+      "message": "Login successful",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,857|INFO|Login successful|user=admin|role=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,861",
+      "timestamp_utc": "2026-12-04T01:36:30.861000+00:00",
+      "level": "INFO",
+      "message": "Documents page accessed",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,861|INFO|Documents page accessed|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,877",
+      "timestamp_utc": "2026-12-04T01:36:30.877000+00:00",
+      "level": "INFO",
+      "message": "Document download",
+      "src_ip": "doc_id=1",
+      "raw": "2026-12-04 01:36:30,877|INFO|Document download|doc_id=1|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,881",
+      "timestamp_utc": "2026-12-04T01:36:30.881000+00:00",
+      "level": "INFO",
+      "message": "Document download",
+      "src_ip": "doc_id=2",
+      "raw": "2026-12-04 01:36:30,881|INFO|Document download|doc_id=2|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,884",
+      "timestamp_utc": "2026-12-04T01:36:30.884000+00:00",
+      "level": "INFO",
+      "message": "Document download",
+      "src_ip": "doc_id=3",
+      "raw": "2026-12-04 01:36:30,884|INFO|Document download|doc_id=3|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,887",
+      "timestamp_utc": "2026-12-04T01:36:30.887000+00:00",
+      "level": "WARNING",
+      "message": "Admin data export",
+      "src_ip": "user=admin",
+      "raw": "2026-12-04 01:36:30,887|WARNING|Admin data export|user=admin|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,904",
+      "timestamp_utc": "2026-12-04T01:36:30.904000+00:00",
+      "level": "INFO",
+      "message": "Status page accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:30,904|INFO|Status page accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,907",
+      "timestamp_utc": "2026-12-04T01:36:30.907000+00:00",
+      "level": "INFO",
+      "message": "Status page accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:30,907|INFO|Status page accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,909",
+      "timestamp_utc": "2026-12-04T01:36:30.909000+00:00",
+      "level": "INFO",
+      "message": "Status page accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:30,909|INFO|Status page accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,912",
+      "timestamp_utc": "2026-12-04T01:36:30.912000+00:00",
+      "level": "INFO",
+      "message": "Status page accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:30,912|INFO|Status page accessed|172.20.0.3|172.20.0.3"
+    },
+    {
+      "source": "flask_app",
+      "timestamp_raw": "2026-12-04 01:36:30,914",
+      "timestamp_utc": "2026-12-04T01:36:30.914000+00:00",
+      "level": "INFO",
+      "message": "Status page accessed",
+      "src_ip": "172.20.0.3",
+      "raw": "2026-12-04 01:36:30,914|INFO|Status page accessed|172.20.0.3|172.20.0.3"
+    }
+  ]
+}

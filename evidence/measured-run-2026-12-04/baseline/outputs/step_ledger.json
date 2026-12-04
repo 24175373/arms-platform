@@ -1,0 +1,198 @@
+[
+  {
+    "scenario": "S1",
+    "step": 1,
+    "action": "Homepage fetch",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      4
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 2,
+    "action": "Admin panel discovery",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      5
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 3,
+    "action": "User enumeration via admin panel",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      6
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 4,
+    "action": "Data export access",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      7
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S1",
+    "step": 5,
+    "action": "Server version disclosure",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      8
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 1,
+    "action": "Credential stuffing",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      9,
+      10,
+      11
+    ],
+    "http_statuses": [
+      401,
+      401,
+      302
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 2,
+    "action": "Login with valid credentials",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      12
+    ],
+    "http_statuses": [
+      302
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 3,
+    "action": "Dashboard access via stolen session",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      13
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 4,
+    "action": "Document listing via stolen session",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      14
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S2",
+    "step": 5,
+    "action": "Admin panel via session",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      15
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 1,
+    "action": "Authentication",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      16
+    ],
+    "http_statuses": [
+      302
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 2,
+    "action": "Document enumeration",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      17
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 3,
+    "action": "Bulk document download",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      18,
+      19,
+      20
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 4,
+    "action": "Mass data export via admin endpoint",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      21
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  {
+    "scenario": "S3",
+    "step": 5,
+    "action": "Rapid repeated requests (exfiltration pattern)",
+    "result": "SUCCESS",
+    "request_log_lines": [
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  }
+]

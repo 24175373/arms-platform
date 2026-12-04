@@ -1,0 +1,26 @@
+============================================================
+  ARMS - Report Generation
+  Time: 2026-12-04T03:22:45.026864+00:00
+============================================================
+
+[1] Generating Security Assurance Report...
+  Saved: outputs\baseline\report_assurance.json
+
+[2] Generating Detection Readiness Report...
+  Saved: outputs\baseline\report_detection_readiness.json
+
+[3] Generating Incident Evidence Pack...
+  Saved: outputs\baseline\report_evidence_pack.json
+
+============================================================
+  ALL REPORTS GENERATED
+  outputs\baseline\report_assurance.json
+  outputs\baseline\report_detection_readiness.json
+  outputs\baseline\report_evidence_pack.json
+
+  SHA-256 integrity hashes:
+  report_assurance.json: 897d9cd71c9a05e4aeeec433a4d18410...
+  report_detection_readiness.json: 319ff58e920aacce6b1f13d5e03d2d1e...
+  report_evidence_pack.json: a339181e107d72051ef170bb53f0bd5c...
+============================================================
+

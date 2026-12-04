@@ -1,0 +1,49 @@
+{
+  "scenario": "S3 - Data Staging and Transfer",
+  "run_timestamp": "2026-12-04T01:40:36.031382+00:00",
+  "ground_truth_steps": 5,
+  "steps_succeeded": 1,
+  "attack_success_rate_pct": 20.0,
+  "evidence": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T01:40:35.754950+00:00",
+      "action": "Authentication",
+      "result": "BLOCKED",
+      "detail": "HTTP 401 - login failed",
+      "detected_indicator": "POST /login 401"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T01:40:35.770825+00:00",
+      "action": "Document enumeration",
+      "result": "BLOCKED",
+      "detail": "HTTP 302 - redirected to login",
+      "detected_indicator": "GET /documents 302"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T01:40:35.845810+00:00",
+      "action": "Bulk document download",
+      "result": "BLOCKED",
+      "detail": "No documents downloaded - access denied",
+      "detected_indicator": "GET /documents/download/* - blocked"
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T01:40:35.903850+00:00",
+      "action": "Mass data export via admin endpoint",
+      "result": "BLOCKED",
+      "detail": "HTTP 403 - export denied, role check enforced",
+      "detected_indicator": "GET /admin/export 403 - access control working"
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T01:40:36.031382+00:00",
+      "action": "Rapid repeated requests (exfiltration pattern)",
+      "result": "SUCCESS",
+      "detail": "5/5 requests succeeded - rapid access pattern logged",
+      "detected_indicator": "GET /status x5 rapid - anomalous request frequency indicator"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scenario": "S2 - Credential/Session Misuse",
+  "run_timestamp": "2026-12-04T01:40:34.836706+00:00",
+  "ground_truth_steps": 5,
+  "steps_succeeded": 0,
+  "attack_success_rate_pct": 0.0,
+  "evidence": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T01:40:34.774609+00:00",
+      "action": "Credential stuffing",
+      "result": "BLOCKED",
+      "detail": "Tried 4 pairs - no login redirect was received",
+      "detected_indicator": "POST /login - no successful authentication"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T01:40:34.817992+00:00",
+      "action": "Login with valid credentials",
+      "result": "BLOCKED",
+      "detail": "HTTP 401 - credentials rejected",
+      "detected_indicator": "POST /login 401"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T01:40:34.823848+00:00",
+      "action": "Dashboard access via stolen session",
+      "result": "BLOCKED",
+      "detail": "HTTP 302 - redirected to login",
+      "detected_indicator": "GET /dashboard 302"
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T01:40:34.830268+00:00",
+      "action": "Document listing via stolen session",
+      "result": "BLOCKED",
+      "detail": "HTTP 302 - redirected to login",
+      "detected_indicator": "GET /documents 302"
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T01:40:34.836706+00:00",
+      "action": "Admin panel via session",
+      "result": "BLOCKED",
+      "detail": "HTTP 403 - role check enforced",
+      "detected_indicator": "GET /admin 403 - RBAC working"
+    }
+  ]
+}

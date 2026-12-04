@@ -1,0 +1,49 @@
+{
+  "scenario": "S1 - Web Misconfiguration Exploitation",
+  "run_timestamp": "2026-12-04T01:36:29.570118Z",
+  "ground_truth_steps": 5,
+  "steps_succeeded": 5,
+  "attack_success_rate_pct": 100.0,
+  "evidence": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T01:36:29.470082Z",
+      "action": "Homepage fetch",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - homepage returned",
+      "detected_indicator": "GET / HTTP/1.1 200"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T01:36:29.508947Z",
+      "action": "Admin panel discovery",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - /admin accessible without credentials",
+      "detected_indicator": "GET /admin HTTP/1.1 200"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T01:36:29.525568Z",
+      "action": "User enumeration via admin panel",
+      "result": "SUCCESS",
+      "detail": "User list extracted from /admin response (length 245 bytes): admin, jsmith, mwilson, analyst",
+      "detected_indicator": "GET /admin HTTP/1.1 200 - user data in response body"
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T01:36:29.546411Z",
+      "action": "Data export access",
+      "result": "SUCCESS",
+      "detail": "HTTP 200 - /admin/export returned data",
+      "detected_indicator": "GET /admin/export HTTP/1.1 200"
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T01:36:29.570118Z",
+      "action": "Server version disclosure",
+      "result": "SUCCESS",
+      "detail": "Server header reveals: nginx/1.31.0 - version intel usable for targeted exploits",
+      "detected_indicator": "Response header Server: nginx/1.31.0"
+    }
+  ]
+}

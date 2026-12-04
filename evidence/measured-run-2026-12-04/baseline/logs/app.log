@@ -1,0 +1,31 @@
+2026-12-04 01:36:28,856|INFO|Homepage accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:28,874|INFO|Homepage accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:28,890|WARNING|Admin panel accessed|user=NONE|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,471|INFO|Homepage accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,497|WARNING|Admin panel accessed|user=NONE|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,517|WARNING|Admin panel accessed|user=NONE|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,535|WARNING|Admin data export|user=NONE|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,570|INFO|Homepage accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,979|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:29,996|WARNING|Login failed|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,043|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,073|WARNING|Login failed|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,120|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,156|INFO|Login successful|user=admin|role=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,174|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,213|INFO|Login successful|user=admin|role=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,225|INFO|Dashboard accessed|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,233|INFO|Documents page accessed|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,275|WARNING|Admin panel accessed|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,845|INFO|Login attempt|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,857|INFO|Login successful|user=admin|role=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,861|INFO|Documents page accessed|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,877|INFO|Document download|doc_id=1|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,881|INFO|Document download|doc_id=2|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,884|INFO|Document download|doc_id=3|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,887|WARNING|Admin data export|user=admin|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,904|INFO|Status page accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,907|INFO|Status page accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,909|INFO|Status page accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,912|INFO|Status page accessed|172.20.0.3|172.20.0.3
+2026-12-04 01:36:30,914|INFO|Status page accessed|172.20.0.3|172.20.0.3
