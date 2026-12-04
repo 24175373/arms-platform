@@ -180,8 +180,16 @@ def run():
     print("=" * 60)
     parse_nginx_access_log()
     parse_app_log()
-    parse_evtx(SYSMON_EVTX, "sysmon")
-    parse_evtx(SECURITY_EVTX, "security_log")
+    endpoint_files = (SYSMON_EVTX.is_file(), SECURITY_EVTX.is_file())
+    if all(endpoint_files):
+        parse_evtx(SYSMON_EVTX, "sysmon")
+        parse_evtx(SECURITY_EVTX, "security_log")
+    elif any(endpoint_files):
+        raise FileNotFoundError(
+            "Endpoint ingestion requires both sysmon_events.evtx and security_events.evtx"
+        )
+    else:
+        print("\n[*] No endpoint EVTX supplied for this pass; processing web logs only")
     output = save_events()
     print("\n" + "=" * 60)
     print(f"  SUMMARY: {output['total_events']} total events ingested")

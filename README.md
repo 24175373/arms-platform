@@ -79,14 +79,12 @@ scenario scripts.
 
 ## Endpoint logs and evidence processing
 
-The committed EVTX files in `logs/endpoint/` are retained laboratory data. They are
-not automatically used in the current pass. To collect endpoint evidence, install Sysmon
-inside the isolated Windows VM using `sysmon-config.xml`, then run
-`scripts/export-evtx.ps1` there in elevated PowerShell. Copy the resulting
-`sysmon_events.evtx` and `security_events.evtx` into
-`logs/endpoint/current/` on the host. The older `scripts/export-logs.ps1`
-produces JSON for separate inspection; the ingest module reads EVTX, not that
-JSON format.
+The EVTX files in `logs/endpoint/` provide sample Windows records for checking
+the parser. For a scenario run, collect endpoint logs during the same test
+window. Install Sysmon inside the isolated Windows VM using
+`sysmon-config.xml`, then run `scripts/export-evtx.ps1` in elevated PowerShell.
+Copy the resulting `sysmon_events.evtx` and `security_events.evtx` into
+`logs/endpoint/current/` on the host. The ingest module reads EVTX files.
 
 After copying the Sysmon executable and this configuration into the VM, the
 installation command is:
@@ -95,9 +93,9 @@ installation command is:
 .\Sysmon64.exe -accepteula -i .\sysmon-config.xml
 ```
 
-This configuration enables process, network and file creation events. The
-earlier endpoint capture does not record the use of this file; keep its results
-separate from a run made with this setup.
+This configuration enables process, network and file creation events. Keep each
+scenario profile's exported EVTX files with its matching web logs so the event
+counts and timestamps can be checked together.
 
 Then run:
 
@@ -113,6 +111,8 @@ The ingest module reads web logs from `logs/web/` and fresh endpoint logs from
 records file hashes and the current pass's scenario results. It deliberately
 leaves `detection_coverage_pct` unset until each ground-truth step has been
 matched to observed evidence; a count of findings is not a coverage percentage.
+When neither endpoint EVTX file is present, ingestion processes the web logs
+only. If you supply endpoint evidence, provide both EVTX files together.
 
 ## Benign-control run
 
