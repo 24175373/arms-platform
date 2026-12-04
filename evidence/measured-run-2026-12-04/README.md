@@ -29,7 +29,8 @@ Each scenario pass includes `report_evidence_pack.json`. Its integrity
 manifest contains SHA-256 digests for six inputs: checks, three scenario
 evidence files, normalised events and the timeline. The matching files are in
 the same pass's `outputs/` directory. Recalculate a digest on any of those
-files to check it against the manifest.
+files to check it against the manifest. The archive's `.gitattributes` keeps
+these measured files byte-for-byte so the digests also match after a clone.
 
 `timing/pipeline_times.json` records five complete hardened processing trials.
 Each trial began with the archived hardened web logs and ended when ingest,
