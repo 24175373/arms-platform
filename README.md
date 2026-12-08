@@ -88,18 +88,18 @@ the parser. The Windows VM exercise in
 `evidence/measured-run-2026-12-04/endpoint/` records aggregate outcomes and
 SHA-256 hashes for a new Sysmon and Security export. The raw endpoint events
 remain outside this public repository because they contain VM account and
-machine details. Install Sysmon
-inside the isolated VM using `sysmon-config.xml`, then run
-`scripts/export-evtx.ps1` in elevated PowerShell. Copy the resulting
-`sysmon_events.evtx` and `security_events.evtx` into
-`logs/endpoint/current/` on the host for an ingest pass.
-
-After copying the Sysmon executable and this configuration into the VM, the
-installation command is:
+machine details. For a new endpoint pass, copy `Sysmon64.exe`,
+`sysmon-config.xml` and `scripts/export-evtx.ps1` into `C:\ARMS` in the
+isolated VM. Install Sysmon from that folder:
 
 ```powershell
 .\Sysmon64.exe -accepteula -i .\sysmon-config.xml
 ```
+
+Run `C:\ARMS\export-evtx.ps1` in elevated PowerShell to export
+`sysmon_events.evtx` and `security_events.evtx`. These are the two files read
+by `tool/ingest/log_parser.py`. Copy both files into
+`logs/endpoint/current/` on the host before ingestion.
 
 This configuration enables process, network and file creation events. To test
 cross-source event links, collect EVTX in the same window as the web scenario
